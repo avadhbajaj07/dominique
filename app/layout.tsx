@@ -43,8 +43,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: '/images/hero-desktop.webp',
-        width: 1672,
-        height: 941,
+        width: 1920,
+        height: 1080,
         alt: 'Dominique Vellutini — Life Coach for Your 20s',
       },
     ],

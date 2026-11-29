@@ -21,9 +21,9 @@ export function HeroSection() {
 
   const { props: desktopProps } = getImageProps({
     alt: commonAlt,
-    width: 1672,
-    height: 941,
-    quality: 86,
+    width: 1920,
+    height: 1080,
+    quality: 88,
     priority: true,
     sizes: '100vw',
     src: '/images/hero-desktop.webp',

@@ -32,15 +32,17 @@ const TEAR_PATHS: Record<TearVariant, { shadow: string; fiber: string; fill: str
 export function TornPaperEdge({
   colorVar,
   variant = 'a',
+  className = '',
 }: {
   colorVar: string;
   variant?: TearVariant;
+  className?: string;
 }) {
   const paths = TEAR_PATHS[variant];
   const style = { '--tear-fill': `var(${colorVar})` } as CSSProperties;
 
   return (
-    <div className="torn-divider" aria-hidden="true" style={style}>
+    <div className={`torn-divider ${className}`.trim()} aria-hidden="true" style={style}>
       <svg viewBox="0 0 1440 44" preserveAspectRatio="none">
         <path d={paths.shadow} fill="rgba(53, 22, 63, 0.08)" />
         <path d={paths.fiber} fill="#fffdf9" />

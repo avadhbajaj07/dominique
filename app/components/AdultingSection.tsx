@@ -5,8 +5,12 @@ import { TornPaperEdge } from './ScrapbookDecor';
 
 export function AdultingSection() {
   return (
-    <section className="paper-section paper-yellow" aria-labelledby="adulting-heading">
-      <TornPaperEdge colorVar="--butter-yellow" variant="a" />
+    <section className="paper-section paper-yellow paper-yellow--after-hero" aria-labelledby="adulting-heading">
+      <TornPaperEdge
+        colorVar="--butter-yellow"
+        variant="a"
+        className="torn-divider--mobile-only"
+      />
 
       <div className="container">
         <RevealBlock className="adulting-layout">
