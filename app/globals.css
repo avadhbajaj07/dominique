@@ -937,6 +937,11 @@ p:last-child {
 }
 
 /* Section 08 — French Tutoring */
+.paper-peach .container {
+  position: relative;
+  z-index: 6;
+}
+
 .french-composition {
   position: relative;
   display: flex;
