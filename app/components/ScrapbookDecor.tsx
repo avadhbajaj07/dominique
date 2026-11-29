@@ -44,8 +44,8 @@ export function TornPaperEdge({
   return (
     <div className={`torn-divider ${className}`.trim()} aria-hidden="true" style={style}>
       <svg viewBox="0 0 1440 44" preserveAspectRatio="none">
-        <path d={paths.shadow} fill="rgba(53, 22, 63, 0.08)" />
-        <path d={paths.fiber} fill="#fffdf9" />
+        <path d={paths.shadow} fill="rgba(53, 22, 63, 0.05)" />
+        <path d={paths.fiber} fill="rgba(255, 253, 249, 0.65)" />
         <path d={paths.fill} fill="var(--tear-fill)" />
       </svg>
     </div>

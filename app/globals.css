@@ -186,18 +186,21 @@ p:last-child {
   margin: 0 0 20px;
 }
 
-/* Handmade Textured Canvas & Dissolving Paper Surfaces */
+/* Handmade Textured Canvas & Smooth Dissolving Paper Surfaces */
 .paper-section {
   position: relative;
   padding-block: var(--section-py-desktop);
   background-color: var(--paper-bg);
   background-image:
     url('/decorations/paper-grain.svg'),
-    radial-gradient(circle at 18% 22%, rgba(255, 255, 255, 0.24), transparent 52%),
+    radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.16), transparent 58%),
     linear-gradient(
       180deg,
       var(--paper-bg) 0%,
-      var(--paper-bg) 76%,
+      var(--paper-bg) 56%,
+      color-mix(in srgb, var(--paper-bg) 76%, var(--next-paper, var(--paper-bg))) 70%,
+      color-mix(in srgb, var(--paper-bg) 44%, var(--next-paper, var(--paper-bg))) 83%,
+      color-mix(in srgb, var(--paper-bg) 14%, var(--next-paper, var(--paper-bg))) 93%,
       var(--next-paper, var(--paper-bg)) 100%
     );
   background-size: 240px 240px, 100% 100%, 100% 100%;
@@ -218,7 +221,10 @@ p:last-child {
     linear-gradient(
       180deg,
       var(--butter-yellow) 0%,
-      var(--butter-yellow) 76%,
+      var(--butter-yellow) 56%,
+      color-mix(in srgb, var(--butter-yellow) 76%, var(--sky-blue)) 70%,
+      color-mix(in srgb, var(--butter-yellow) 44%, var(--sky-blue)) 83%,
+      color-mix(in srgb, var(--butter-yellow) 14%, var(--sky-blue)) 93%,
       var(--sky-blue) 100%
     );
   background-size: 100% 100%, 240px 240px, 100% 100%;
@@ -806,24 +812,49 @@ p:last-child {
   text-align: center;
 }
 
-.testimonials-heading {
+.testimonials-sticky-heading {
+  position: relative;
+  width: clamp(250px, 28vw, 300px);
+  aspect-ratio: 625 / 640;
+  margin-inline: auto;
+  margin-bottom: 34px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 14px;
-  margin-bottom: 40px;
+  padding: 52px 32px 32px;
+  transform: rotate(-1.5deg);
 }
 
-.testimonials-heading h2 {
+.testimonials-sticky-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.testimonials-heading-content {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.testimonials-sticky-heading h2 {
   font-family: var(--font-script);
-  font-size: clamp(44px, 4.5vw, 62px);
+  font-size: clamp(38px, 3.8vw, 48px);
   letter-spacing: 0.02em;
   color: var(--deep-plum);
   margin: 0;
+  line-height: 1;
 }
 
 .testimonials-heading__heart {
-  width: 48px;
+  width: 40px;
   height: auto;
   transform: rotate(10deg);
 }

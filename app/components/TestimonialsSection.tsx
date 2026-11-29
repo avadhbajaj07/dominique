@@ -47,16 +47,26 @@ export function TestimonialsSection() {
 
       <div className="container">
         <RevealBlock className="testimonials-wrap">
-          <div className="testimonials-heading">
-            <h2 id="testimonials-heading">{testimonialsContent.heading}</h2>
+          <div className="testimonials-sticky-heading">
             <Image
-              src="/decorations/heart-outline.webp"
+              src="/decorations/sticky-note-pin.webp"
               alt=""
-              width={311}
-              height={320}
-              className="testimonials-heading__heart"
+              width={625}
+              height={640}
+              className="testimonials-sticky-bg"
               aria-hidden="true"
             />
+            <div className="testimonials-heading-content">
+              <h2 id="testimonials-heading">{testimonialsContent.heading}</h2>
+              <Image
+                src="/decorations/heart-outline.webp"
+                alt=""
+                width={311}
+                height={320}
+                className="testimonials-heading__heart"
+                aria-hidden="true"
+              />
+            </div>
           </div>
 
           <div
