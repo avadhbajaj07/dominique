@@ -1558,13 +1558,17 @@ p:last-child {
     align-items: flex-start;
   }
 
+  .paper-cream {
+    padding-bottom: 108px;
+  }
+
   .french-stage {
     height: 360px;
   }
 
   .french-tower {
-    height: 620px;
-    margin-top: -255px;
+    height: 590px;
+    margin-top: -225px;
     margin-left: 0;
   }
 
