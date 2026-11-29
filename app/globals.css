@@ -417,9 +417,9 @@ p:last-child {
     radial-gradient(circle at 82% 78%, rgba(53, 22, 63, 0.03), transparent 55%),
     url('/decorations/paper-grain.svg');
   background-size: 100% 100%, 100% 100%, 240px 240px;
-  min-height: clamp(600px, 46vw, 740px);
+  min-height: clamp(620px, 59vw, 920px);
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   overflow-x: clip;
   z-index: 6;
 }
@@ -427,7 +427,7 @@ p:last-child {
 .hero-container {
   position: relative;
   z-index: 3;
-  padding-block: 36px 96px;
+  padding-block: clamp(32px, 4vw, 64px) clamp(180px, 22vw, 320px);
 }
 
 .hero-copy {
@@ -437,9 +437,9 @@ p:last-child {
 
 .hero-cutout-wrap {
   position: absolute;
-  right: -1%;
+  left: -4%;
+  width: 108%;
   bottom: -40px;
-  width: min(76%, 1180px);
   z-index: 2;
   pointer-events: none;
 }
