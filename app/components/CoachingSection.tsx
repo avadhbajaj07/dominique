@@ -20,10 +20,10 @@ export function CoachingSection() {
         <RevealBlock className="split-grid">
           <div className="collage-frame">
             <Image
-              src="/images/coaching-collage.webp"
-              alt="Dominique Vellutini in a 1:1 outdoor coaching conversation framed by lavender blossoms and torn paper"
-              width={1200}
-              height={1003}
+              src="/images/parents-collage.webp"
+              alt="Dominique Vellutini in a 1:1 coaching session discussing goals at an outdoor table, framed by torn paper notes and a binder clip"
+              width={1150}
+              height={1144}
               sizes="(max-width: 768px) 92vw, 46vw"
               className="collage-img"
             />
