@@ -1488,7 +1488,7 @@ p:last-child {
     margin-bottom: 0;
     padding-bottom: 0;
     background-color: var(--rose-pink);
-    z-index: 1;
+    z-index: 0;
   }
 
   .hero-picture__img {
@@ -1503,6 +1503,7 @@ p:last-child {
 
   .paper-yellow--after-hero {
     padding-top: var(--section-py-mobile);
+    z-index: 2;
   }
 
   .hero-media-frame {
