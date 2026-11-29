@@ -90,7 +90,7 @@ export default function RootLayout({
         description:
           'French-born certified life coach, teacher, and travel lover empowering twentysomethings worldwide.',
         url: siteUrl,
-        image: `${siteUrl}/images/about-portrait.webp`,
+        image: `${siteUrl}/images/about-staircase.webp`,
         knowsLanguage: ['en', 'fr'],
         ...(sameAs.length > 0 ? { sameAs } : {}),
       },

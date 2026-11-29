@@ -20,10 +20,10 @@ export function AboutSection() {
         <RevealBlock className="split-grid">
           <div className="about-portrait-wrap">
             <Image
-              src="/images/about-portrait.webp"
-              alt="Dominique Vellutini seated at a sunlit wooden terrace table with her notebook and laptop, framed by white lilies"
-              width={1100}
-              height={1096}
+              src="/images/about-staircase.webp"
+              alt="Dominique Vellutini laughing on a bright wooden staircase, framed by yellow lilies, eucalyptus, and torn paper edges"
+              width={738}
+              height={1100}
               sizes="(max-width: 768px) 92vw, 45vw"
               className="collage-img"
             />
