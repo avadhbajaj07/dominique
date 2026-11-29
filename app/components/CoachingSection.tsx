@@ -11,10 +11,10 @@ export function CoachingSection() {
   return (
     <section
       id="coaching"
-      className="paper-section paper-lavender"
+      className="paper-section paper-blue"
       aria-labelledby="coaching-heading"
     >
-      <TornPaperEdge colorVar="--lavender" variant="b" />
+      <TornPaperEdge colorVar="--sky-blue" variant="b" />
 
       <div className="container">
         <RevealBlock className="split-grid">

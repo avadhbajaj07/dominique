@@ -30,8 +30,8 @@ export function FrenchSection() {
               <Image
                 src="/decorations/eiffel-tower.webp"
                 alt=""
-                width={412}
-                height={680}
+                width={666}
+                height={1100}
                 className="french-tower"
               />
               <Image

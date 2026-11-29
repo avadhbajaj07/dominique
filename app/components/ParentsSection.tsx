@@ -11,10 +11,10 @@ export function ParentsSection() {
   return (
     <section
       id="parents"
-      className="paper-section paper-blue"
+      className="paper-section paper-lavender"
       aria-labelledby="parents-heading"
     >
-      <TornPaperEdge colorVar="--sky-blue" variant="c" />
+      <TornPaperEdge colorVar="--lavender" variant="c" />
 
       <div className="container">
         <RevealBlock className="split-grid parents-grid">
