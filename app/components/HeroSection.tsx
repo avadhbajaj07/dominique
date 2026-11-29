@@ -36,7 +36,7 @@ export function HeroSection() {
 
       <div className="hero-cutout-wrap">
         <Image
-          src="/images/hero-cutout.webp"
+          src="/images/main-hero.webp"
           alt="Dominique Vellutini smiling while working on her laptop surrounded by soft pink pillows and cosmos flowers"
           width={1920}
           height={1080}
