@@ -41,7 +41,7 @@ export function HeroSection() {
           width={1920}
           height={1080}
           priority
-          sizes="(max-width: 768px) 100vw, 78vw"
+          sizes="100vw"
           className="hero-cutout-img"
         />
       </div>

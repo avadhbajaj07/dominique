@@ -1,12 +1,10 @@
 import Image from 'next/image';
 import { adultingContent } from '../data/homepageContent';
 import { RevealBlock } from './RevealSection';
-import { TornPaperEdge } from './ScrapbookDecor';
 
 export function AdultingSection() {
   return (
     <section className="paper-section paper-yellow paper-yellow--after-hero" aria-labelledby="adulting-heading">
-      <TornPaperEdge colorVar="--butter-yellow" variant="a" />
 
       <div className="container">
         <RevealBlock className="adulting-layout">
