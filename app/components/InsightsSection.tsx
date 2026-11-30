@@ -27,10 +27,10 @@ export function InsightsSection() {
   return (
     <section
       id="insights"
-      className="paper-section paper-blush"
+      className="paper-section paper-cream"
       aria-labelledby="insights-heading"
     >
-      <TornPaperEdge colorVar="--pale-blush" variant="a" />
+      <TornPaperEdge variant="02" />
 
       <div className="container">
         <RevealBlock>

@@ -24,11 +24,11 @@
   --font-body: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
 
   /* Layout & Spacing */
-  --max-width: 1280px;
-  --gutter-desktop: clamp(64px, 6.2vw, 100px);
+  --max-width: 1320px;
+  --gutter-desktop: clamp(48px, 5vw, 88px);
   --gutter-mobile: 24px;
-  --section-py-desktop: clamp(120px, 9.5vw, 140px);
-  --section-py-mobile: 72px;
+  --section-py-desktop: clamp(80px, 6.5vw, 100px);
+  --section-py-mobile: 56px;
 
   /* Shadows */
   --shadow-paper: 0 10px 28px rgba(53, 22, 63, 0.08), 0 2px 6px rgba(53, 22, 63, 0.05);
@@ -121,14 +121,14 @@ h3 {
 }
 
 h1 {
-  font-size: clamp(64px, 5.8vw, 92px);
+  font-size: clamp(68px, 6.2vw, 96px);
   line-height: 1.03;
   letter-spacing: -0.03em;
 }
 
 h2 {
-  font-size: clamp(44px, 4vw, 60px);
-  line-height: 1.1;
+  font-size: clamp(46px, 4.2vw, 64px);
+  line-height: 1.08;
   letter-spacing: -0.025em;
 }
 
@@ -201,101 +201,74 @@ p:last-child {
   will-change: transform;
 }
 
-/* Handmade Textured Canvas & Seamless Dissolving Paper Surfaces */
+/* Real Handmade Paper Section Surfaces */
 .paper-section {
   position: relative;
   padding-block: var(--section-py-desktop);
   background-color: var(--paper-bg);
-  background-image:
-    url('/decorations/paper-grain.svg'),
-    linear-gradient(
-      180deg,
-      var(--paper-bg) 0%,
-      var(--paper-bg) 44%,
-      color-mix(in srgb, var(--paper-bg) 82%, var(--next-paper, var(--paper-bg))) 62%,
-      color-mix(in srgb, var(--paper-bg) 52%, var(--next-paper, var(--paper-bg))) 76%,
-      color-mix(in srgb, var(--paper-bg) 22%, var(--next-paper, var(--paper-bg))) 89%,
-      var(--next-paper, var(--paper-bg)) 100%
-    );
-  background-size: 256px 256px, 100% 100%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   isolation: isolate;
 }
 
 .paper-pink {
   --paper-bg: var(--rose-pink);
-  --next-paper: var(--warm-cream);
+  background-image: url('/backgrounds/paper-pink.webp');
 }
 .paper-yellow {
   --paper-bg: var(--butter-yellow);
-  --next-paper: var(--sky-blue);
-  background-color: #ffebab;
-  background-image:
-    linear-gradient(180deg, #ffebab 0%, rgba(255, 235, 171, 0) 48px),
-    url('/decorations/paper-grain.svg'),
-    linear-gradient(
-      180deg,
-      var(--butter-yellow) 0%,
-      var(--butter-yellow) 44%,
-      color-mix(in srgb, var(--butter-yellow) 82%, var(--sky-blue)) 62%,
-      color-mix(in srgb, var(--butter-yellow) 52%, var(--sky-blue)) 76%,
-      color-mix(in srgb, var(--butter-yellow) 22%, var(--sky-blue)) 89%,
-      var(--sky-blue) 100%
-    );
-  background-size: 100% 100%, 256px 256px, 100% 100%;
+  background-image: url('/backgrounds/paper-yellow.webp');
 }
 .paper-lavender {
   --paper-bg: var(--lavender);
-  --next-paper: var(--mint-green);
+  background-image: url('/backgrounds/paper-lavender.webp');
 }
 .paper-blue {
   --paper-bg: var(--sky-blue);
-  --next-paper: var(--lavender);
+  background-image: url('/backgrounds/paper-blue.webp');
 }
 .paper-mint {
   --paper-bg: var(--mint-green);
-  --next-paper: var(--warm-cream);
+  background-image: url('/backgrounds/paper-mint.webp');
 }
 .paper-cream {
   --paper-bg: var(--warm-cream);
-  --next-paper: var(--soft-peach);
+  background-image: url('/backgrounds/paper-cream.webp');
 }
 .paper-peach {
   --paper-bg: var(--soft-peach);
-  --next-paper: var(--pale-blush);
-  z-index: 8;
+  background-image: url('/backgrounds/paper-peach.webp');
 }
-.paper-blush {
-  --paper-bg: var(--pale-blush);
-  --next-paper: var(--rose-pink);
+.paper-raspberry {
+  --paper-bg: var(--rose-pink);
+  background-image: url('/backgrounds/paper-raspberry.webp');
 }
 
-/* Torn Paper Section Divider */
+/* Realistic Torn Paper Section Divider */
 .torn-divider {
   position: absolute;
-  top: -33px;
+  top: -20px;
   left: 0;
   width: 100%;
-  height: 36px;
-  z-index: 3;
+  height: 40px;
+  z-index: 9;
   pointer-events: none;
   overflow: hidden;
   line-height: 0;
 }
 
-.torn-divider svg {
+.torn-divider__img {
   display: block;
   width: 100%;
   height: 100%;
-}
-
-.torn-divider--mobile-only {
-  display: none;
+  object-fit: cover;
+  object-position: center;
 }
 
 .paper-yellow--after-hero {
-  margin-top: -1px;
-  padding-top: clamp(72px, 6.5vw, 108px);
-  z-index: 4;
+  margin-top: 0;
+  padding-top: var(--section-py-desktop);
 }
 
 /* CTA Pill Button */
@@ -350,8 +323,10 @@ p:last-child {
   position: relative;
   z-index: 30;
   background-color: var(--rose-pink);
-  background-image: url('/decorations/paper-grain.svg');
-  background-size: 256px 256px;
+  background-image: url('/backgrounds/paper-pink.webp');
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
 }
 
 .header-inner {
@@ -455,17 +430,11 @@ p:last-child {
 .hero-section {
   position: relative;
   background-color: var(--rose-pink);
-  background-image:
-    url('/decorations/paper-grain.svg'),
-    linear-gradient(
-      180deg,
-      var(--rose-pink) 0%,
-      var(--rose-pink) 72%,
-      color-mix(in srgb, var(--rose-pink) 48%, var(--butter-yellow)) 88%,
-      var(--butter-yellow) 100%
-    );
-  background-size: 256px 256px, 100% 100%;
-  min-height: clamp(620px, 56.25vw, 840px);
+  background-image: url('/backgrounds/paper-pink.webp');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: clamp(600px, 52vw, 800px);
   display: flex;
   align-items: center;
   overflow-x: clip;
@@ -662,7 +631,7 @@ p:last-child {
 
 .collage-img {
   width: 100%;
-  max-width: 560px;
+  max-width: 720px;
   height: auto;
   object-fit: contain;
   filter: drop-shadow(0 14px 28px rgba(53, 22, 63, 0.12));
@@ -1066,30 +1035,30 @@ p:last-child {
 
 .french-stage {
   position: relative;
-  width: min(100%, 520px);
-  height: 430px;
+  width: min(100%, 480px);
+  height: 440px;
   display: flex;
   align-items: flex-end;
   justify-content: center;
 }
 
 .french-tower {
-  height: clamp(880px, 76vw, 1180px);
+  height: clamp(360px, 34vw, 440px);
   width: auto;
-  margin-top: -710px;
-  margin-left: -110px;
+  margin-top: 0;
+  margin-left: 0;
   object-fit: contain;
   position: relative;
   z-index: 5;
   pointer-events: none;
-  filter: drop-shadow(0 14px 26px rgba(53, 22, 63, 0.16));
+  filter: drop-shadow(0 10px 18px rgba(53, 22, 63, 0.14));
 }
 
 .french-lavender {
   position: absolute;
-  left: -4%;
+  left: 2%;
   bottom: 4px;
-  height: 340px;
+  height: 250px;
   width: auto;
   z-index: 6;
   transform: rotate(-10deg);
@@ -1099,9 +1068,9 @@ p:last-child {
 
 .french-flag {
   position: absolute;
-  right: 4%;
-  top: 24px;
-  width: 196px;
+  right: 2%;
+  top: 28px;
+  width: 152px;
   height: auto;
   z-index: 6;
   transform: rotate(8deg);
@@ -1372,8 +1341,10 @@ p:last-child {
 .site-footer {
   position: relative;
   background-color: var(--warm-cream);
-  background-image: url('/decorations/paper-grain.svg');
-  background-size: 240px 240px;
+  background-image: url('/backgrounds/paper-cream.webp');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   padding-block: 72px 56px;
   isolation: isolate;
 }
@@ -1660,7 +1631,7 @@ p:last-child {
   }
 
   .paper-yellow--after-hero {
-    margin-top: -1px;
+    margin-top: 0;
     padding-top: var(--section-py-mobile);
     z-index: 4;
   }
@@ -1735,29 +1706,25 @@ p:last-child {
     align-items: flex-start;
   }
 
-  .paper-cream {
-    padding-bottom: 132px;
-  }
-
   .french-stage {
-    height: 360px;
+    height: 320px;
   }
 
   .french-tower {
-    height: 590px;
-    margin-top: -225px;
+    height: 310px;
+    margin-top: 0;
     margin-left: 0;
   }
 
   .french-lavender {
-    height: 215px;
+    height: 175px;
     left: 2%;
   }
 
   .french-flag {
-    width: 132px;
+    width: 112px;
     right: 2%;
-    top: 40px;
+    top: 24px;
   }
 
   .closing-floral-left,
@@ -1767,8 +1734,8 @@ p:last-child {
   }
 
   .torn-divider {
-    top: -23px;
-    height: 26px;
+    top: -11px;
+    height: 22px;
   }
 }
 

@@ -11,20 +11,20 @@ export function CoachingSection() {
   return (
     <section
       id="coaching"
-      className="paper-section paper-blue"
+      className="paper-section paper-lavender"
       aria-labelledby="coaching-heading"
     >
-      <TornPaperEdge colorVar="--sky-blue" variant="b" />
+      <TornPaperEdge variant="01" />
 
       <div className="container">
         <RevealBlock className="split-grid">
           <div className="collage-frame" data-parallax="collage">
             <Image
-              src="/images/parents-collage.webp"
-              alt="Dominique Vellutini in a 1:1 coaching session discussing goals at an outdoor table, framed by torn paper notes and a binder clip"
-              width={1150}
-              height={1144}
-              sizes="(max-width: 768px) 92vw, 46vw"
+              src="/images/coaching-collage.webp"
+              alt="Dominique Vellutini in a 1:1 outdoor coaching conversation framed by lavender blossoms and torn paper"
+              width={1200}
+              height={1003}
+              sizes="(max-width: 768px) 92vw, 48vw"
               className="collage-img"
             />
           </div>

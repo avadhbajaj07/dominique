@@ -13,8 +13,8 @@ export function SiteFooter() {
   const activeSocials = SOCIAL_CONFIG.filter((item) => verifiedLinks[item.key]);
 
   return (
-    <footer className="site-footer">
-      <TornPaperEdge colorVar="--warm-cream" variant="c" />
+    <footer className="site-footer paper-cream">
+      <TornPaperEdge variant="02" />
 
       <div className="container">
         <div className="footer-grid">

@@ -52,7 +52,7 @@ export function TestimonialsSection() {
       className="paper-section paper-cream"
       aria-labelledby="testimonials-heading"
     >
-      <TornPaperEdge colorVar="--warm-cream" variant="b" />
+      <TornPaperEdge variant="02" />
 
       <div className="container">
         <RevealBlock className="testimonials-wrap">

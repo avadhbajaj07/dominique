@@ -14,7 +14,7 @@ export function AboutSection() {
       className="paper-section paper-mint"
       aria-labelledby="about-heading"
     >
-      <TornPaperEdge colorVar="--mint-green" variant="a" />
+      <TornPaperEdge variant="01" />
 
       <div className="container">
         <RevealBlock className="split-grid">

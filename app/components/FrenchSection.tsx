@@ -14,7 +14,7 @@ export function FrenchSection() {
       className="paper-section paper-peach"
       aria-labelledby="french-heading"
     >
-      <TornPaperEdge colorVar="--soft-peach" variant="c" />
+      <TornPaperEdge variant="01" />
 
       <div className="container">
         <RevealBlock className="split-grid">

@@ -1,53 +1,28 @@
-import type { CSSProperties } from 'react';
-
-type TearVariant = 'a' | 'b' | 'c';
-
-const TEAR_PATHS: Record<TearVariant, { shadow: string; fiber: string; fill: string }> = {
-  a: {
-    shadow:
-      'M0,20 L48,14 96,21 154,11 212,18 274,9 332,19 396,12 454,20 518,10 582,17 646,9 710,18 776,11 840,21 904,10 968,19 1032,12 1098,20 1164,11 1230,19 1296,13 1362,21 1440,14 L1440,44 L0,44 Z',
-    fiber:
-      'M0,18 L48,11 96,19 154,8 212,16 274,6 332,17 396,9 454,18 518,7 582,15 646,6 710,16 776,8 840,19 904,7 968,17 1032,9 1098,18 1164,8 1230,17 1296,10 1362,19 1440,11 L1440,44 L0,44 Z',
-    fill:
-      'M0,24 L48,17 96,25 154,14 212,22 274,13 332,23 396,15 454,24 518,14 582,21 646,13 710,22 776,15 840,25 904,14 968,23 1032,16 1098,24 1164,15 1230,23 1296,16 1362,25 1440,18 L1440,44 L0,44 Z',
-  },
-  b: {
-    shadow:
-      'M0,15 L62,21 124,12 188,20 250,10 318,19 384,12 448,21 516,11 584,19 650,13 718,21 786,11 852,18 920,10 986,20 1054,12 1120,21 1188,11 1254,19 1322,12 1384,20 1440,13 L1440,44 L0,44 Z',
-    fiber:
-      'M0,12 L62,19 124,9 188,18 250,7 318,17 384,9 448,19 516,8 584,17 650,10 718,19 786,8 852,16 920,7 986,18 1054,9 1120,19 1188,8 1254,17 1322,9 1384,18 1440,10 L1440,44 L0,44 Z',
-    fill:
-      'M0,19 L62,25 124,16 188,24 250,14 318,23 384,16 448,25 516,15 584,23 650,17 718,25 786,15 852,22 920,14 986,24 1054,16 1120,25 1188,15 1254,23 1322,16 1384,24 1440,17 L1440,44 L0,44 Z',
-  },
-  c: {
-    shadow:
-      'M0,19 L54,11 112,20 174,13 236,21 298,10 364,18 426,11 492,20 556,12 622,19 688,10 752,19 818,12 882,21 948,11 1012,19 1078,13 1144,20 1210,11 1276,19 1344,12 1402,20 1440,15 L1440,44 L0,44 Z',
-    fiber:
-      'M0,17 L54,8 112,18 174,10 236,19 298,7 364,16 426,8 492,18 556,9 622,17 688,7 752,17 818,9 882,19 948,8 1012,17 1078,10 1144,18 1210,8 1276,17 1344,9 1402,18 1440,12 L1440,44 L0,44 Z',
-    fill:
-      'M0,23 L54,15 112,24 174,17 236,25 298,14 364,22 426,15 492,24 556,16 622,23 688,14 752,23 818,16 882,25 948,15 1012,23 1078,17 1144,24 1210,15 1276,23 1344,16 1402,24 1440,19 L1440,44 L0,44 Z',
-  },
-};
+import Image from 'next/image';
 
 export function TornPaperEdge({
-  colorVar,
-  variant = 'a',
+  variant = '01',
   className = '',
 }: {
-  colorVar: string;
-  variant?: TearVariant;
+  variant?: '01' | '02';
   className?: string;
 }) {
-  const paths = TEAR_PATHS[variant];
-  const style = { '--tear-fill': `var(${colorVar})` } as CSSProperties;
+  const src =
+    variant === '01'
+      ? '/backgrounds/divider-01.webp'
+      : '/backgrounds/divider-02.webp';
+  const height = variant === '01' ? 208 : 246;
 
   return (
-    <div className={`torn-divider ${className}`.trim()} aria-hidden="true" style={style}>
-      <svg viewBox="0 0 1440 44" preserveAspectRatio="none">
-        <path d={paths.shadow} fill="rgba(53, 22, 63, 0.025)" />
-        <path d={paths.fiber} fill="rgba(255, 253, 249, 0.34)" />
-        <path d={paths.fill} fill="var(--tear-fill)" />
-      </svg>
+    <div className={`torn-divider ${className}`.trim()} aria-hidden="true">
+      <Image
+        src={src}
+        alt=""
+        width={2048}
+        height={height}
+        sizes="100vw"
+        className="torn-divider__img"
+      />
     </div>
   );
 }

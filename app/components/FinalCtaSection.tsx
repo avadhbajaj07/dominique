@@ -19,10 +19,10 @@ export function FinalCtaSection() {
   return (
     <section
       id="contact"
-      className="paper-section paper-pink closing-section"
+      className="paper-section paper-raspberry closing-section"
       aria-labelledby="closing-heading"
     >
-      <TornPaperEdge colorVar="--rose-pink" variant="b" />
+      <TornPaperEdge variant="01" />
       <FloralCornerAccent className="closing-floral-left" />
       <FloralCornerAccent className="closing-floral-right" />
 
