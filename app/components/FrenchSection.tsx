@@ -2,6 +2,8 @@ import Image from 'next/image';
 import { frenchContent } from '../data/homepageContent';
 import { verifiedLinks } from '../lib/links';
 import { CTAButton } from './CTAButton';
+import { HandwrittenUnderline } from './HandwrittenUnderline';
+import { PaperLabel } from './PaperLabel';
 import { RevealBlock } from './RevealSection';
 import { TornPaperEdge } from './ScrapbookDecor';
 
@@ -33,7 +35,6 @@ export function FrenchSection() {
                 width={666}
                 height={1100}
                 className="french-tower"
-                data-parallax="tower"
               />
               <Image
                 src="/decorations/french-flag.webp"
@@ -43,15 +44,19 @@ export function FrenchSection() {
                 className="french-flag"
               />
             </div>
-            <span className="french-caption">Bonjour Paris! ♡</span>
+            <div className="french-label-wrap">
+              <PaperLabel variant="yellow" size="md" rotation={-2}>
+                Bonjour Paris! ♡
+              </PaperLabel>
+            </div>
           </div>
 
           <div>
             <h2 id="french-heading">
               {frenchContent.headingPrefix}{' '}
-              <span className="handwritten-accent">
+              <HandwrittenUnderline className="handwritten-accent">
                 {frenchContent.headingAccent}
-              </span>
+              </HandwrittenUnderline>
             </h2>
 
             {frenchContent.paragraphs.map((text) => (

@@ -1,41 +1,30 @@
 import Image from 'next/image';
 import { adultingContent } from '../data/homepageContent';
+import { HandwrittenUnderline } from './HandwrittenUnderline';
+import { PaperLabel } from './PaperLabel';
 import { RevealBlock } from './RevealSection';
 
 export function AdultingSection() {
+  const headingStart = 'If you’re being totally honest, “adulting” feels straight-up';
+  const headingHighlight = 'HARD sometimes!';
+
   return (
     <section className="paper-section paper-yellow paper-yellow--after-hero" aria-labelledby="adulting-heading">
-
       <div className="container">
         <RevealBlock className="adulting-layout">
           <div className="adulting-intro">
-            <h2 id="adulting-heading">{adultingContent.heading}</h2>
+            <h2 id="adulting-heading">
+              {headingStart}{' '}
+              <HandwrittenUnderline>{headingHighlight}</HandwrittenUnderline>
+            </h2>
             <p className="adulting-psst">{adultingContent.subheading}</p>
-            <Image
-              src="/decorations/yellow-swoosh.webp"
-              alt=""
-              width={720}
-              height={109}
-              className="adulting-swoosh"
-              aria-hidden="true"
-            />
           </div>
 
           <div className="adulting-right">
             <div className="latte-banner-wrap">
-              <div className="latte-banner">
-                <Image
-                  src="/decorations/strip-pink.webp"
-                  alt=""
-                  width={960}
-                  height={248}
-                  className="latte-banner__strip"
-                  aria-hidden="true"
-                />
-                <span className="latte-banner__text">
-                  {adultingContent.bannerAccent}
-                </span>
-              </div>
+              <PaperLabel variant="pink" size="lg" rotation={-1}>
+                {adultingContent.bannerAccent}
+              </PaperLabel>
               <Image
                 src="/decorations/latte-heart.webp"
                 alt=""

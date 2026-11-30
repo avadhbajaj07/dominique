@@ -1,0 +1,93 @@
+'use client';
+
+import { useState, type CSSProperties } from 'react';
+import { MaskingTape } from './MaskingTape';
+import { PaperLabel, type PaperLabelVariant } from './PaperLabel';
+
+interface TestimonialPaperProps {
+  author: string;
+  labelVariant: PaperLabelVariant;
+  headline?: string;
+  quote: string;
+  rotation?: number;
+  tapeRotation?: number;
+  staggerIndex?: number;
+  className?: string;
+}
+
+const EXCERPT_THRESHOLD = 360;
+
+export function TestimonialPaper({
+  author,
+  labelVariant,
+  headline,
+  quote,
+  rotation = 0,
+  tapeRotation = 0,
+  staggerIndex = 0,
+  className = '',
+}: TestimonialPaperProps) {
+  const [expanded, setExpanded] = useState(false);
+  const isLong = quote.length > EXCERPT_THRESHOLD;
+  const displayQuote =
+    !isLong || expanded
+      ? quote
+      : `${quote.slice(0, EXCERPT_THRESHOLD).replace(/\s+\S*$/, '')}…`;
+
+  const style = {
+    '--card-rot': `${rotation}deg`,
+    '--stagger-delay': `${staggerIndex * 110}ms`,
+  } as CSSProperties;
+
+  return (
+    <article
+      className={`testimonial-paper-card ${className}`.trim()}
+      style={style}
+    >
+      <MaskingTape rotation={tapeRotation} />
+
+      <img
+        src="/decorations/testimonial-paper.webp"
+        alt=""
+        width={1536}
+        height={1024}
+        aria-hidden="true"
+        className="testimonial-paper-card__bg"
+      />
+
+      <div className="testimonial-paper-card__body">
+        <PaperLabel
+          variant={labelVariant}
+          size="md"
+          rotation={rotation > 0 ? -1.5 : 1.5}
+          className="testimonial-paper-card__author"
+        >
+          {author}
+        </PaperLabel>
+
+        <span className="testimonial-paper-card__quote-mark" aria-hidden="true">
+          “
+        </span>
+
+        {headline && (
+          <h3 className="testimonial-paper-card__headline">{headline}</h3>
+        )}
+
+        <blockquote className="testimonial-paper-card__quote">
+          {displayQuote}
+        </blockquote>
+
+        {isLong && (
+          <button
+            type="button"
+            className="read-more-btn"
+            aria-expanded={expanded}
+            onClick={() => setExpanded((prev) => !prev)}
+          >
+            {expanded ? 'Show less' : 'Read full testimonial'}
+          </button>
+        )}
+      </div>
+    </article>
+  );
+}

@@ -1,10 +1,11 @@
 'use client';
 
-import Image from 'next/image';
 import { useState } from 'react';
 import { finalCtaContent } from '../data/homepageContent';
 import { verifiedLinks } from '../lib/links';
 import { CTAButton } from './CTAButton';
+import { HandwrittenUnderline } from './HandwrittenUnderline';
+import { HeartDoodle } from './HeartDoodle';
 import { RevealBlock } from './RevealSection';
 import {
   FloralCornerAccent,
@@ -33,16 +34,11 @@ export function FinalCtaSection() {
           <p>{finalCtaContent.description}</p>
 
           <div className="closing-accent-row">
-            <span className="closing-accent">{finalCtaContent.accent}</span>
+            <span className="closing-accent">
+              <HandwrittenUnderline>{finalCtaContent.accent}</HandwrittenUnderline>
+            </span>
             <YellowRays className="closing-rays" />
-            <Image
-              src="/decorations/heart-outline.webp"
-              alt=""
-              width={311}
-              height={320}
-              className="closing-heart"
-              aria-hidden="true"
-            />
+            <HeartDoodle size="md" rotation={10} className="closing-heart" />
           </div>
 
           <div>

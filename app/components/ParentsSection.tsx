@@ -2,6 +2,9 @@ import Image from 'next/image';
 import { parentsContent } from '../data/homepageContent';
 import { verifiedLinks } from '../lib/links';
 import { CTAButton } from './CTAButton';
+import { HandwrittenUnderline } from './HandwrittenUnderline';
+import { HeartDoodle } from './HeartDoodle';
+import { PaperLabel } from './PaperLabel';
 import { RevealBlock } from './RevealSection';
 import { TornPaperEdge, YellowRays } from './ScrapbookDecor';
 
@@ -19,22 +22,21 @@ export function ParentsSection() {
       <div className="container">
         <RevealBlock className="split-grid parents-grid">
           <div>
+            <div className="eyebrow-strip-wrap">
+              <PaperLabel variant="blue" size="sm" rotation={-1.8}>
+                Support for parents
+              </PaperLabel>
+            </div>
+
             <div className="parents-heading-wrap">
               <h2 id="parents-heading">
                 {parentsContent.headingPrefix}{' '}
-                <span className="handwritten-accent">
+                <HandwrittenUnderline className="handwritten-accent">
                   {parentsContent.headingAccent}
-                </span>
+                </HandwrittenUnderline>
               </h2>
               <YellowRays className="parents-rays" />
-              <Image
-                src="/decorations/yellow-swoosh.webp"
-                alt=""
-                width={720}
-                height={109}
-                className="parents-swoosh"
-                aria-hidden="true"
-              />
+              <HeartDoodle size="sm" rotation={12} className="parents-heart" />
             </div>
 
             {parentsContent.paragraphs.map((text) => (

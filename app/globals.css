@@ -491,15 +491,160 @@ p:last-child {
 .hero-actions {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 24px;
 }
 
-.hero-heart-doodle {
-  width: 72px;
+/* Reusable Decorative Components */
+.paper-label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(var(--label-rot, -1.5deg));
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+}
+
+.paper-label:hover {
+  transform: rotate(0deg) translateY(-1px);
+}
+
+.paper-label--sm {
+  padding: 9px 26px;
+}
+
+.paper-label--md {
+  padding: 12px 38px;
+}
+
+.paper-label--lg {
+  padding: 20px 52px;
+}
+
+.paper-label__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.paper-label__text {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-script);
+  font-weight: 700;
+  color: var(--deep-plum);
+  line-height: 1.08;
+  text-align: center;
+}
+
+.paper-label--sm .paper-label__text {
+  font-size: 24px;
+}
+
+.paper-label--md .paper-label__text {
+  font-size: 32px;
+}
+
+.paper-label--lg .paper-label__text {
+  font-size: clamp(28px, 2.7vw, 40px);
+}
+
+.paper-label--pink .paper-label__text {
+  color: var(--deep-plum);
+}
+
+.hw-underline {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 0.14em;
+}
+
+.hw-underline__word {
+  position: relative;
+  z-index: 1;
+}
+
+.hw-underline__stroke {
+  position: absolute;
+  left: -4%;
+  bottom: -0.06em;
+  width: 108%;
+  height: 0.24em;
+  object-fit: fill;
+  z-index: 0;
+  pointer-events: none;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hw-underline.is-revealed .hw-underline__stroke {
+  clip-path: inset(0 0 0 0);
+}
+
+.heart-doodle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(var(--heart-rot, -10deg));
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.heart-doodle--sm {
+  width: 38px;
+}
+
+.heart-doodle--md {
+  width: 48px;
+}
+
+.heart-doodle--lg {
+  width: 60px;
+}
+
+.heart-doodle__img {
+  width: 100%;
   height: auto;
-  transform: rotate(-10deg);
-  filter: drop-shadow(0 3px 6px rgba(53, 22, 63, 0.12));
-  animation: gentle-float 5.5s ease-in-out infinite;
+  display: block;
+}
+
+.heart-doodle:hover {
+  animation: heart-pulse 0.55s ease-in-out;
+}
+
+@keyframes heart-pulse {
+  0%,
+  100% {
+    transform: rotate(var(--heart-rot, -10deg)) scale(1);
+  }
+  40% {
+    transform: rotate(var(--heart-rot, -10deg)) scale(1.14);
+  }
+  70% {
+    transform: rotate(var(--heart-rot, -10deg)) scale(0.98);
+  }
+}
+
+.eyebrow-strip-wrap {
+  margin-bottom: 18px;
+}
+
+.coaching-cta-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.parents-heart {
+  margin-left: 10px;
+  vertical-align: middle;
+}
+
+.french-label-wrap {
+  margin-top: 14px;
 }
 
 /* Section 03 — Adulting */
@@ -793,25 +938,36 @@ p:last-child {
 
 /* Section 07 — Testimonials */
 .testimonials-wrap {
-  max-width: 900px;
+  max-width: 1320px;
   margin-inline: auto;
   text-align: center;
 }
 
-.testimonials-sticky-heading {
+.testimonials-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.sticky-note-pin {
   position: relative;
-  width: clamp(250px, 28vw, 300px);
+  width: 210px;
   aspect-ratio: 625 / 640;
-  margin-inline: auto;
-  margin-bottom: 34px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 52px 32px 32px;
-  transform: rotate(-1.5deg);
+  padding: 36px 22px 24px;
+  transform: rotate(var(--sticky-rot, -5deg));
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.testimonials-sticky-bg {
+.sticky-note-pin:hover {
+  transform: rotate(0deg);
+}
+
+.sticky-note-pin__bg {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -821,140 +977,130 @@ p:last-child {
   pointer-events: none;
 }
 
-.testimonials-heading-content {
+.sticky-note-pin__content {
   position: relative;
   z-index: 1;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
+  text-align: center;
 }
 
-.testimonials-sticky-heading h2 {
+.sticky-note-title {
   font-family: var(--font-script);
-  font-size: clamp(38px, 3.8vw, 48px);
-  letter-spacing: 0.02em;
+  font-size: 38px;
+  font-weight: 700;
   color: var(--deep-plum);
   margin: 0;
-  line-height: 1;
+  line-height: 1.05;
 }
 
-.testimonials-heading__heart {
-  width: 40px;
-  height: auto;
-  transform: rotate(10deg);
+.sticky-note-title__heart {
+  color: var(--raspberry-pink);
 }
 
-.testimonial-stage {
+.testimonials-grid {
   position: relative;
   touch-action: pan-y;
 }
 
-.testimonial-deck {
+.testimonials-track {
   display: grid;
-  perspective: 1300px;
-  transform-style: preserve-3d;
-  align-items: center;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  align-items: stretch;
 }
 
-.testimonial-note {
+.testimonial-slide {
+  display: flex;
+}
+
+.testimonial-paper-card {
   position: relative;
-  background-color: var(--paper-ivory);
-  padding: clamp(44px, 5vw, 64px) clamp(28px, 6vw, 68px) 44px;
-  box-shadow: var(--shadow-paper);
-  clip-path: polygon(
-    0% 1.2%, 4% 0%, 10% 1.1%, 17% 0.2%, 25% 1.2%, 34% 0%, 44% 1%, 54% 0.1%,
-    65% 1.2%, 75% 0%, 84% 1%, 92% 0.2%, 100% 1%,
-    99.3% 16%, 100% 34%, 99.4% 52%, 100% 72%, 99.3% 88%, 100% 100%,
-    92% 98.9%, 83% 100%, 73% 98.8%, 62% 100%, 51% 99%, 40% 100%, 29% 98.9%,
-    19% 100%, 9% 99%, 0% 100%,
-    0.7% 84%, 0% 66%, 0.6% 48%, 0% 28%, 0.7% 13%
-  );
-}
-
-.testimonial-note--3d {
-  grid-area: 1 / 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(44px, 4vw, 56px) clamp(28px, 3vw, 44px) 42px;
+  opacity: 0;
+  transform: translateY(20px) rotate(var(--card-rot, 0deg));
   transition:
-    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.45s ease,
-    box-shadow 0.45s ease;
-  will-change: transform, opacity;
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) var(--stagger-delay, 0ms),
+    opacity 0.45s ease var(--stagger-delay, 0ms);
 }
 
-.testimonial-note--3d[data-slot='active'] {
-  transform: translate3d(0, 0, 0) rotateY(0deg) rotateZ(0deg) scale(1);
+.reveal-block.is-visible .testimonial-paper-card {
   opacity: 1;
+  transform: translateY(0) rotate(var(--card-rot, 0deg));
+}
+
+.reveal-block.is-visible .testimonial-paper-card:hover {
+  transform: translateY(-6px) rotate(calc(var(--card-rot, 0deg) * 0.4));
+  transition-delay: 0ms;
+}
+
+.masking-tape {
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  width: 146px;
+  transform: translateX(-50%) rotate(var(--tape-rot, -2deg));
   z-index: 3;
+  pointer-events: none;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.testimonial-note--3d[data-slot='prev'] {
-  transform: translate3d(-14%, 14px, -90px) rotateY(9deg) rotateZ(-2.6deg) scale(0.9);
-  opacity: 0.56;
-  z-index: 1;
-  cursor: pointer;
+.masking-tape__img {
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
-.testimonial-note--3d[data-slot='next'] {
-  transform: translate3d(14%, 14px, -90px) rotateY(-9deg) rotateZ(2.6deg) scale(0.9);
-  opacity: 0.56;
-  z-index: 1;
-  cursor: pointer;
-}
-
-.testimonial-note--3d[data-slot='prev']:hover,
-.testimonial-note--3d[data-slot='next']:hover {
-  opacity: 0.8;
-}
-
-.author-ribbon {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 10px 44px;
-  margin-bottom: 18px;
-  transform: rotate(-1.5deg);
-}
-
-.author-ribbon img {
+.testimonial-paper-card__bg {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: fill;
   z-index: 0;
-  filter: drop-shadow(0 3px 8px rgba(53, 22, 63, 0.08));
+  pointer-events: none;
 }
 
-.author-ribbon span {
+.testimonial-paper-card__body {
   position: relative;
   z-index: 1;
-  font-family: var(--font-script);
-  font-size: 32px;
-  font-weight: 700;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
   color: var(--deep-plum);
 }
 
-.testimonial-quote-mark {
+.testimonial-paper-card__author {
+  margin-bottom: 12px;
+}
+
+.testimonial-paper-card__quote-mark {
   display: block;
   font-family: var(--font-script);
-  font-size: 74px;
+  font-size: 72px;
   line-height: 0.55;
   color: var(--raspberry-pink);
-  margin-top: 12px;
+  margin-top: 8px;
 }
 
-.testimonial-headline {
+.testimonial-paper-card__headline {
   font-family: var(--font-display);
-  font-size: clamp(22px, 2.1vw, 27px);
-  margin: 10px 0 18px;
+  font-size: 20px;
+  line-height: 1.3;
+  margin: 8px 0 12px;
 }
 
-.testimonial-blockquote {
-  margin: 0 auto 18px;
-  font-size: clamp(17px, 1.35vw, 19.5px);
-  line-height: 1.75;
-  max-width: 60ch;
+.testimonial-paper-card__quote {
+  margin: 0 0 14px;
+  font-size: 16.5px;
+  line-height: 1.68;
+  color: var(--deep-plum);
+}
+
+.carousel-controls--mobile {
+  display: none;
 }
 
 .read-more-btn {
@@ -1554,6 +1700,25 @@ p:last-child {
   }
 }
 
+@media (max-width: 1023px) {
+  .testimonials-track {
+    display: block;
+  }
+
+  .testimonial-slide:not(.is-active) {
+    display: none;
+  }
+
+  .testimonial-paper-card {
+    max-width: 560px;
+    margin-inline: auto;
+  }
+
+  .carousel-controls--mobile {
+    display: flex;
+  }
+}
+
 /* Mobile Breakpoint */
 @media (max-width: 768px) {
   body {
@@ -1652,8 +1817,39 @@ p:last-child {
     margin-bottom: 22px;
   }
 
-  .hero-heart-doodle {
-    display: none;
+  .heart-doodle--sm {
+    width: 28px;
+  }
+
+  .heart-doodle--md {
+    width: 36px;
+  }
+
+  .heart-doodle--lg {
+    width: 44px;
+  }
+
+  .sticky-note-pin {
+    width: 155px;
+    padding: 28px 16px 18px;
+  }
+
+  .sticky-note-title {
+    font-size: 30px;
+  }
+
+  .masking-tape {
+    width: 108px;
+    top: -13px;
+  }
+
+  .testimonial-paper-card {
+    padding: 40px 28px 34px;
+    transform: rotate(0deg);
+  }
+
+  .paper-label--lg {
+    padding: 15px 28px;
   }
 
   .split-grid,
@@ -1753,8 +1949,15 @@ p:last-child {
   }
 
   .reveal-block,
-  [data-parallax] {
+  [data-parallax],
+  .hw-underline__stroke,
+  .testimonial-paper-card,
+  .sticky-note-pin,
+  .paper-label,
+  .heart-doodle {
     opacity: 1;
     transform: none !important;
+    clip-path: none !important;
+    animation: none !important;
   }
 }

@@ -1,6 +1,8 @@
 import Image from 'next/image';
 import { heroContent } from '../data/homepageContent';
 import { CTAButton } from './CTAButton';
+import { HandwrittenUnderline } from './HandwrittenUnderline';
+import { HeartDoodle } from './HeartDoodle';
 import { YellowRays } from './ScrapbookDecor';
 
 export function HeroSection() {
@@ -11,9 +13,9 @@ export function HeroSection() {
           <div className="hero-heading-wrap">
             <h1 id="hero-heading">
               {heroContent.headingPrefix}{' '}
-              <span className="handwritten-accent handwritten-accent--hero">
+              <HandwrittenUnderline className="handwritten-accent handwritten-accent--hero">
                 {heroContent.headingAccent}
-              </span>
+              </HandwrittenUnderline>
             </h1>
             <YellowRays className="hero-rays" />
           </div>
@@ -22,14 +24,7 @@ export function HeroSection() {
 
           <div className="hero-actions">
             <CTAButton href={heroContent.ctaHref}>{heroContent.ctaLabel}</CTAButton>
-            <Image
-              src="/decorations/heart-outline.webp"
-              alt=""
-              width={311}
-              height={320}
-              className="hero-heart-doodle"
-              aria-hidden="true"
-            />
+            <HeartDoodle size="lg" rotation={-10} className="hero-heart-doodle" />
           </div>
         </div>
       </div>

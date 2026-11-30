@@ -2,6 +2,8 @@ import Image from 'next/image';
 import { aboutContent } from '../data/homepageContent';
 import { verifiedLinks } from '../lib/links';
 import { CTAButton } from './CTAButton';
+import { HandwrittenUnderline } from './HandwrittenUnderline';
+import { PaperLabel } from './PaperLabel';
 import { RevealBlock } from './RevealSection';
 import { HandDrawnGlobe, TornPaperEdge } from './ScrapbookDecor';
 
@@ -27,19 +29,18 @@ export function AboutSection() {
               sizes="(max-width: 768px) 92vw, 45vw"
               className="collage-img"
             />
-            <div className="about-tag" aria-hidden="true">
-              <Image
-                src="/decorations/strip-yellow.webp"
-                alt=""
-                width={720}
-                height={210}
-              />
-              <span>Bonjour! ♡</span>
+            <div className="about-tag">
+              <PaperLabel variant="yellow" size="md" rotation={-2}>
+                Bonjour! ♡
+              </PaperLabel>
             </div>
           </div>
 
           <div>
-            <h2 id="about-heading">{aboutContent.heading}</h2>
+            <h2 id="about-heading">
+              Welcome, I’m{' '}
+              <HandwrittenUnderline>Dominique.</HandwrittenUnderline>
+            </h2>
             <p className="about-subhead">{aboutContent.subheading}</p>
 
             {aboutContent.paragraphs.map((text) => (

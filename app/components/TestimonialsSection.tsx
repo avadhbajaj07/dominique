@@ -1,25 +1,34 @@
 'use client';
 
-import Image from 'next/image';
 import { useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import { testimonialsContent } from '../data/homepageContent';
+import { HandwrittenUnderline } from './HandwrittenUnderline';
+import { HeartDoodle } from './HeartDoodle';
+import { type PaperLabelVariant } from './PaperLabel';
 import { RevealBlock } from './RevealSection';
 import { TornPaperEdge } from './ScrapbookDecor';
+import { StickyNote } from './StickyNote';
+import { TestimonialPaper } from './TestimonialPaper';
 
-const EXCERPT_THRESHOLD = 460;
+const CARD_CONFIG: Array<{
+  labelVariant: PaperLabelVariant;
+  rotation: number;
+  tapeRotation: number;
+}> = [
+  { labelVariant: 'pink', rotation: -2, tapeRotation: -4 },
+  { labelVariant: 'blue', rotation: 1, tapeRotation: 5 },
+  { labelVariant: 'lavender', rotation: -1.5, tapeRotation: -3 },
+];
 
 export function TestimonialsSection() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [expanded, setExpanded] = useState(false);
   const dragStartX = useRef<number | null>(null);
 
   const items = testimonialsContent.items;
   const total = items.length;
 
   const goTo = (index: number) => {
-    const next = (index + total) % total;
-    setActiveIndex(next);
-    setExpanded(false);
+    setActiveIndex((index + total) % total);
   };
 
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
@@ -56,30 +65,20 @@ export function TestimonialsSection() {
 
       <div className="container">
         <RevealBlock className="testimonials-wrap">
-          <div className="testimonials-sticky-heading" data-parallax="float">
-            <Image
-              src="/decorations/sticky-note-pin.webp"
-              alt=""
-              width={625}
-              height={640}
-              className="testimonials-sticky-bg"
-              aria-hidden="true"
-            />
-            <div className="testimonials-heading-content">
-              <h2 id="testimonials-heading">{testimonialsContent.heading}</h2>
-              <Image
-                src="/decorations/heart-outline.webp"
-                alt=""
-                width={311}
-                height={320}
-                className="testimonials-heading__heart"
-                aria-hidden="true"
-              />
-            </div>
+          <div className="testimonials-header-row">
+            <StickyNote rotation={-5}>
+              <h2 id="testimonials-heading" className="sticky-note-title">
+                <HandwrittenUnderline>CLIENT LOVE</HandwrittenUnderline>{' '}
+                <span className="sticky-note-title__heart" aria-hidden="true">
+                  ♡
+                </span>
+              </h2>
+            </StickyNote>
+            <HeartDoodle size="md" rotation={12} className="testimonials-side-heart" />
           </div>
 
           <div
-            className="testimonial-stage"
+            className="testimonials-grid"
             role="region"
             aria-roledescription="carousel"
             aria-label="Client testimonials"
@@ -87,66 +86,31 @@ export function TestimonialsSection() {
             onPointerDown={handlePointerDown}
             onPointerUp={handlePointerUp}
           >
-            <div className="testimonial-deck">
+            <div className="testimonials-track">
               {items.map((item, idx) => {
-                const offset = (idx - activeIndex + total) % total;
-                const slot =
-                  offset === 0 ? 'active' : offset === 1 ? 'next' : 'prev';
-                const isActive = slot === 'active';
-                const isLong = item.quote.length > EXCERPT_THRESHOLD;
-                const displayQuote =
-                  !isLong || (isActive && expanded)
-                    ? item.quote
-                    : `${item.quote.slice(0, EXCERPT_THRESHOLD).replace(/\s+\S*$/, '')}…`;
+                const cfg = CARD_CONFIG[idx % CARD_CONFIG.length];
+                const isActive = idx === activeIndex;
 
                 return (
-                  <article
+                  <div
                     key={item.id}
-                    className="testimonial-note testimonial-note--3d"
-                    data-slot={slot}
-                    aria-hidden={!isActive}
-                    aria-live={isActive ? 'polite' : undefined}
-                    onClick={!isActive ? () => goTo(idx) : undefined}
+                    className={`testimonial-slide ${isActive ? 'is-active' : ''}`}
                   >
-                    <div className="author-ribbon">
-                      <Image
-                        src={item.labelStripSrc}
-                        alt=""
-                        width={item.labelStripWidth}
-                        height={item.labelStripHeight}
-                        aria-hidden="true"
-                      />
-                      <span>{item.name}</span>
-                    </div>
-
-                    <span className="testimonial-quote-mark" aria-hidden="true">
-                      “
-                    </span>
-
-                    {item.headline && (
-                      <h3 className="testimonial-headline">{item.headline}</h3>
-                    )}
-
-                    <blockquote className="testimonial-blockquote">
-                      {displayQuote}
-                    </blockquote>
-
-                    {isLong && isActive && (
-                      <button
-                        type="button"
-                        className="read-more-btn"
-                        aria-expanded={expanded}
-                        onClick={() => setExpanded((prev) => !prev)}
-                      >
-                        {expanded ? 'Show less' : 'Read full testimonial'}
-                      </button>
-                    )}
-                  </article>
+                    <TestimonialPaper
+                      author={item.name}
+                      labelVariant={cfg.labelVariant}
+                      headline={item.headline}
+                      quote={item.quote}
+                      rotation={cfg.rotation}
+                      tapeRotation={cfg.tapeRotation}
+                      staggerIndex={idx}
+                    />
+                  </div>
                 );
               })}
             </div>
 
-            <div className="carousel-controls">
+            <div className="carousel-controls carousel-controls--mobile">
               <button
                 type="button"
                 className="carousel-arrow"

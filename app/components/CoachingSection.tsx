@@ -2,6 +2,8 @@ import Image from 'next/image';
 import { coachingContent } from '../data/homepageContent';
 import { verifiedLinks } from '../lib/links';
 import { CTAButton } from './CTAButton';
+import { HandwrittenUnderline } from './HandwrittenUnderline';
+import { PaperLabel } from './PaperLabel';
 import { RevealBlock } from './RevealSection';
 import { TornPaperEdge } from './ScrapbookDecor';
 
@@ -30,12 +32,17 @@ export function CoachingSection() {
           </div>
 
           <div>
-            <span className="eyebrow">{coachingContent.eyebrow}</span>
+            <div className="eyebrow-strip-wrap">
+              <PaperLabel variant="yellow" size="sm" rotation={-1.5}>
+                {coachingContent.eyebrow}
+              </PaperLabel>
+            </div>
+
             <h2 id="coaching-heading">
               {coachingContent.headingPrefix}{' '}
-              <span className="handwritten-accent">
+              <HandwrittenUnderline className="handwritten-accent">
                 {coachingContent.headingAccent}
-              </span>
+              </HandwrittenUnderline>
             </h2>
 
             <p>{coachingContent.intro}</p>
@@ -62,7 +69,12 @@ export function CoachingSection() {
 
             <p className="coaching-custom">{coachingContent.customNote}</p>
 
-            <CTAButton href={coachingHref}>{coachingContent.ctaLabel}</CTAButton>
+            <div className="coaching-cta-row">
+              <CTAButton href={coachingHref}>{coachingContent.ctaLabel}</CTAButton>
+              <PaperLabel variant="lavender" size="sm" rotation={1.8}>
+                Tailored 1:1 support
+              </PaperLabel>
+            </div>
           </div>
         </RevealBlock>
       </div>
