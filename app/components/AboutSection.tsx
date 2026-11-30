@@ -1,10 +1,10 @@
 import Image from 'next/image';
 import { aboutContent } from '../data/homepageContent';
 import { verifiedLinks } from '../lib/links';
-import { Button3D } from './Button3D';
 import { HandwrittenUnderline } from './HandwrittenUnderline';
 import { PaperLabel } from './PaperLabel';
 import { RevealBlock } from './RevealSection';
+import { ScrapbookButton } from './ScrapbookButton';
 import { HandDrawnGlobe, TornPaperEdge } from './ScrapbookDecor';
 
 export function AboutSection() {
@@ -37,9 +37,14 @@ export function AboutSection() {
           </div>
 
           <div>
-            <h2 id="about-heading">
-              Welcome, I’m{' '}
-              <HandwrittenUnderline>Dominique.</HandwrittenUnderline>
+            <h2 id="about-heading" className="stacked-heading">
+              <span className="stacked-heading__line">Welcome,</span>
+              <span className="stacked-heading__line">
+                I’m{' '}
+                <HandwrittenUnderline className="handwritten-accent handwritten-accent--xl">
+                  Dominique.
+                </HandwrittenUnderline>
+              </span>
             </h2>
             <p className="about-subhead">{aboutContent.subheading}</p>
 
@@ -48,9 +53,14 @@ export function AboutSection() {
             ))}
 
             <div className="about-footer-row">
-              <Button3D variant="ivory" icon="daisy" href={aboutHref}>
+              <ScrapbookButton
+                variant="tape"
+                icon="daisy"
+                rotation={-1.8}
+                href={aboutHref}
+              >
                 {aboutContent.ctaLabel}
-              </Button3D>
+              </ScrapbookButton>
 
               <div className="travel-doodle" aria-hidden="true" data-parallax="plane">
                 <Image

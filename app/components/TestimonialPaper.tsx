@@ -1,9 +1,9 @@
 'use client';
 
 import { useState, type CSSProperties } from 'react';
-import { Button3D } from './Button3D';
 import { MaskingTape } from './MaskingTape';
 import { PaperLabel, type PaperLabelVariant } from './PaperLabel';
+import { ScrapbookButton } from './ScrapbookButton';
 
 interface TestimonialPaperProps {
   author: string;
@@ -89,10 +89,11 @@ export function TestimonialPaper({
         </blockquote>
 
         {isLong && isActive && (
-          <Button3D
-            variant="sunshine"
+          <ScrapbookButton
+            variant="yellow"
             icon="heart"
-            size="sm"
+            size="secondary"
+            rotation={1.2}
             ariaExpanded={expanded}
             onClick={(e) => {
               e.stopPropagation();
@@ -100,7 +101,7 @@ export function TestimonialPaper({
             }}
           >
             {expanded ? 'Show less' : 'Read full testimonial'}
-          </Button3D>
+          </ScrapbookButton>
         )}
       </div>
     </article>

@@ -157,10 +157,42 @@ p:last-child {
   line-height: 1.05;
 }
 
-.handwritten-accent--hero {
+.handwritten-accent--hero-xl {
+  font-family: var(--font-caveat), cursive;
+  font-weight: 700;
   color: #b20d5a;
-  font-size: 1.18em;
-  text-shadow: 0 2px 14px rgba(255, 245, 232, 0.55);
+  font-size: 1.24em;
+  line-height: 0.95;
+  transform: rotate(-3deg);
+  display: inline-block;
+}
+
+.handwritten-accent--xl {
+  font-family: var(--font-caveat), cursive;
+  font-weight: 700;
+  color: var(--raspberry-pink);
+  font-size: 1.22em;
+  line-height: 1;
+  transform: rotate(-2deg);
+  display: inline-block;
+}
+
+.hero-title-stacked,
+.stacked-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.hero-title-line,
+.stacked-heading__line {
+  display: block;
+}
+
+.hero-title-accent-line,
+.stacked-heading__accent {
+  display: block;
+  margin-top: 4px;
 }
 
 .handwritten-accent--on-pink {
@@ -984,12 +1016,12 @@ p:last-child {
 }
 
 .sticky-note-title {
-  font-family: var(--font-script);
-  font-size: 38px;
-  font-weight: 700;
+  font-family: var(--font-marker), var(--font-script), cursive;
+  font-size: 28px;
+  font-weight: 400;
   color: var(--deep-plum);
   margin: 0;
-  line-height: 1.05;
+  line-height: 1.15;
 }
 
 .sticky-note-title__heart {
@@ -1272,7 +1304,8 @@ p:last-child {
 }
 
 .insights-subtitle {
-  font-size: 16px;
+  font-family: var(--font-patrick), var(--font-body);
+  font-size: 19px;
   color: var(--plum-muted);
   margin: 0;
 }
@@ -1502,10 +1535,11 @@ p:last-child {
 }
 
 .closing-prelaunch-note {
+  font-family: var(--font-patrick), var(--font-body);
   margin-top: 16px;
-  font-size: 14.5px;
+  font-size: 17px;
   color: var(--deep-plum);
-  opacity: 0.82;
+  opacity: 0.85;
 }
 
 /* Section 11 — Footer */
@@ -1850,7 +1884,7 @@ p:last-child {
   }
 
   .sticky-note-title {
-    font-size: 30px;
+    font-size: 22px;
   }
 
   .masking-tape {

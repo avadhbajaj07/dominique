@@ -1,6 +1,6 @@
 import { footerContent, navItems } from '../data/homepageContent';
 import { verifiedLinks } from '../lib/links';
-import { Button3D } from './Button3D';
+import { ScrapbookButton } from './ScrapbookButton';
 import { TornPaperEdge } from './ScrapbookDecor';
 
 const SOCIAL_CONFIG = [
@@ -38,14 +38,15 @@ export function SiteFooter() {
               </a>
             ))}
             {verifiedLinks.contact && (
-              <Button3D
-                variant="raspberry"
+              <ScrapbookButton
+                variant="pink"
                 icon="calendar"
-                size="sm"
+                size="secondary"
+                rotation={-1}
                 href={verifiedLinks.contact}
               >
                 Book a Session
-              </Button3D>
+              </ScrapbookButton>
             )}
           </nav>
 

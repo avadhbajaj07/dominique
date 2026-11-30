@@ -1,8 +1,8 @@
 import Image from 'next/image';
 import { heroContent } from '../data/homepageContent';
-import { Button3D } from './Button3D';
 import { HandwrittenUnderline } from './HandwrittenUnderline';
 import { HeartDoodle } from './HeartDoodle';
+import { ScrapbookButton } from './ScrapbookButton';
 import { YellowRays } from './ScrapbookDecor';
 
 export function HeroSection() {
@@ -11,11 +11,14 @@ export function HeroSection() {
       <div className="container hero-container">
         <div className="hero-copy">
           <div className="hero-heading-wrap">
-            <h1 id="hero-heading">
-              {heroContent.headingPrefix}{' '}
-              <HandwrittenUnderline className="handwritten-accent handwritten-accent--hero">
-                {heroContent.headingAccent}
-              </HandwrittenUnderline>
+            <h1 id="hero-heading" className="hero-title-stacked">
+              <span className="hero-title-line">Want more</span>
+              <span className="hero-title-line">for your</span>
+              <span className="hero-title-accent-line">
+                <HandwrittenUnderline className="handwritten-accent handwritten-accent--hero-xl">
+                  {heroContent.headingAccent}
+                </HandwrittenUnderline>
+              </span>
             </h1>
             <YellowRays className="hero-rays" />
           </div>
@@ -23,15 +26,14 @@ export function HeroSection() {
           <p className="hero-description">{heroContent.description}</p>
 
           <div className="hero-actions">
-            <Button3D
-              variant="raspberry"
+            <ScrapbookButton
+              variant="ivory"
               icon="rocket"
-              size="lg"
-              magnetic
+              rotation={-1.5}
               href={heroContent.ctaHref}
             >
               {heroContent.ctaLabel}
-            </Button3D>
+            </ScrapbookButton>
             <HeartDoodle size="lg" rotation={-10} className="hero-heart-doodle" />
           </div>
         </div>

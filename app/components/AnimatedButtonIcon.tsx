@@ -1,8 +1,8 @@
-import styles from './button-3d.module.css';
+import styles from './scrapbook-button.module.css';
 
-export type ButtonIconName =
+export type ScrapbookIconName =
   | 'rocket'
-  | 'sparkles'
+  | 'plant'
   | 'chat'
   | 'daisy'
   | 'heart'
@@ -13,97 +13,116 @@ export type ButtonIconName =
   | 'calendar';
 
 interface AnimatedButtonIconProps {
-  icon: ButtonIconName;
+  icon: ScrapbookIconName;
 }
 
 export function AnimatedButtonIcon({ icon }: AnimatedButtonIconProps) {
   switch (icon) {
     case 'rocket':
       return (
-        <svg className={styles.iconSvg} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <svg className={styles.iconSvg} viewBox="0 0 28 28" fill="none" aria-hidden="true">
           <path
-            className={styles.rocketFlame}
-            d="M5 19c1.2-2.2 2.4-3.4 4.2-4.2-.8 1.8-2 3-4.2 4.2Z"
+            className={styles.rocketTrail}
+            d="M4.5 22.5c1.5-2.6 3.1-4.1 5.2-5-.9 2.2-2.4 3.8-5.2 5Z"
             fill="#FFCF25"
+            stroke="#D91673"
+            strokeWidth="1.2"
           />
           <g className={styles.rocketShip}>
             <path
-              d="M14.5 3.5c2.8 0 5.3 1.4 6 6-4.6.7-6 3.2-6 6l-6-6c2.8 0 5.3-1.4 6-6Z"
+              d="M17.2 4.2c3.2.1 6.1 1.7 6.6 6.7-5 .6-6.6 3.5-6.7 6.7l-6.6-6.6c3.2-.1 6.1-1.7 6.7-6.8Z"
               stroke="currentColor"
-              strokeWidth="1.9"
+              strokeWidth="2.1"
               strokeLinecap="round"
               strokeLinejoin="round"
             />
-            <circle cx="15.2" cy="8.8" r="1.4" fill="currentColor" />
+            <circle cx="17.8" cy="10.2" r="1.6" fill="#D91673" />
             <path
-              d="M9 12.5 6.2 15.3M11.5 15 8.7 17.8"
+              d="M10.8 14.5 7.4 17.8M13.5 17.2 10.2 20.6"
               stroke="currentColor"
-              strokeWidth="1.8"
+              strokeWidth="2"
               strokeLinecap="round"
             />
           </g>
         </svg>
       );
 
-    case 'sparkles':
+    case 'plant':
       return (
-        <svg className={styles.iconSvg} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <svg className={styles.iconSvg} viewBox="0 0 28 28" fill="none" aria-hidden="true">
           <path
-            className={styles.sparkleMain}
-            d="M11 3.5 12.9 8.6 18 10.5 12.9 12.4 11 17.5 9.1 12.4 4 10.5 9.1 8.6 11 3.5Z"
+            className={styles.plantStem}
+            d="M14 23.5c0-4.8.2-9.5 0-13.5"
             stroke="currentColor"
-            strokeWidth="1.9"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+          />
+          <path
+            className={styles.plantLeafLeft}
+            d="M14 14.5c-4.5.3-7.5-2.2-7.5-6.2 4.1-.4 7 1.8 7.5 6.2Z"
+            fill="#CDE9DA"
+            stroke="currentColor"
+            strokeWidth="2"
             strokeLinejoin="round"
           />
           <path
-            className={styles.sparkleAccent}
-            d="M18.5 14.5 19.3 16.7 21.5 17.5 19.3 18.3 18.5 20.5 17.7 18.3 15.5 17.5 17.7 16.7 18.5 14.5Z"
-            fill="currentColor"
+            className={styles.plantLeafRight}
+            d="M14 11.8c.5-4.3 3.5-6.8 7.6-6.2-.2 4.1-3.1 6.6-7.6 6.2Z"
+            fill="#FFEBAB"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M9.5 23.5h9"
+            stroke="currentColor"
+            strokeWidth="2.1"
+            strokeLinecap="round"
           />
         </svg>
       );
 
     case 'chat':
       return (
-        <svg className={styles.iconSvg} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <svg className={styles.iconSvg} viewBox="0 0 28 28" fill="none" aria-hidden="true">
           <path
             className={styles.bubbleBack}
-            d="M15 4.5h4a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1.2l.4 2.5-2.6-2.5H15"
+            d="M17.5 5.2h4.6a2.3 2.3 0 0 1 2.3 2.3v5.4a2.3 2.3 0 0 1-2.3 2.3h-1.4l.6 2.8-3-2.8h-.8"
             stroke="currentColor"
-            strokeWidth="1.8"
+            strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
           <path
             className={styles.bubbleFront}
-            d="M5 7.5h8.5a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H8.8L5.5 19.5l.6-3H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2Z"
+            d="M5.6 9.2h10.2a2.4 2.4 0 0 1 2.4 2.4v5.8a2.4 2.4 0 0 1-2.4 2.4h-5.6l-3.8 3.2.7-3.2H5.6a2.4 2.4 0 0 1-2.4-2.4v-5.8a2.4 2.4 0 0 1 2.4-2.4Z"
             stroke="currentColor"
-            strokeWidth="1.9"
+            strokeWidth="2.1"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
-          <g className={styles.bubbleDots} fill="currentColor">
-            <circle cx="6.8" cy="12" r="1" />
-            <circle cx="9.3" cy="12" r="1" />
-            <circle cx="11.8" cy="12" r="1" />
+          <g className={styles.bubbleDots} fill="#D91673">
+            <circle cx="8.2" cy="14.5" r="1.2" />
+            <circle cx="10.9" cy="14.5" r="1.2" />
+            <circle cx="13.6" cy="14.5" r="1.2" />
           </g>
         </svg>
       );
 
     case 'daisy':
       return (
-        <svg className={styles.iconSvg} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <g className={styles.daisyPetals} stroke="currentColor" strokeWidth="1.75" strokeLinejoin="round">
-            <path d="M12 3.2c1.2 0 1.8 2.4.8 4.4-.5 1-.9 1.3-.8 1.3-.1 0-.3-.3-.8-1.3-1-2-.4-4.4.8-4.4Z" />
-            <path d="M12 20.8c-1.2 0-1.8-2.4-.8-4.4.5-1 .9-1.3.8-1.3.1 0 .3.3.8 1.3 1 2 .4 4.4-.8 4.4Z" />
-            <path d="M3.2 12c0-1.2 2.4-1.8 4.4-.8 1 .5 1.3.9 1.3.8 0 .1-.3.3-1.3.8-2 1-4.4.4-4.4-.8Z" />
-            <path d="M20.8 12c0 1.2-2.4 1.8-4.4.8-1-.5-1.3-.9-1.3-.8 0-.1.3-.3 1.3-.8 2-1 4.4-.4 4.4.8Z" />
-            <path d="M5.8 5.8c.9-.9 2.9.4 3.6 2.5.4 1 .3 1.5.2 1.5-.1.1-.5 0-1.5-.4-2.1-.7-3.2-2.7-2.3-3.6Z" />
-            <path d="M18.2 18.2c-.9.9-2.9-.4-3.6-2.5-.4-1-.3-1.5-.2-1.5.1-.1.5 0 1.5.4 2.1.7 3.2 2.7 2.3 3.6Z" />
-            <path d="M18.2 5.8c.9.9-.4 2.9-2.5 3.6-1 .4-1.5.3-1.5.2-.1-.1 0-.5.4-1.5.7-2.1 2.7-3.2 3.6-2.3Z" />
-            <path d="M5.8 18.2c-.9-.9.4-2.9 2.5-3.6 1-.4 1.5-.3 1.5-.2.1.1 0 .5-.4 1.5-.7 2.1-2.7 3.2-3.6 2.3Z" />
+        <svg className={styles.iconSvg} viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <g className={styles.daisyPetals} stroke="currentColor" strokeWidth="1.9" strokeLinejoin="round">
+            <path d="M14 3.5c1.5 0 2.1 2.8 1 5.1-.5 1-.9 1.4-1 1.4-.1 0-.5-.4-1-1.4-1.1-2.3-.5-5.1 1-5.1Z" fill="#FFFDF8" />
+            <path d="M14 24.5c-1.5 0-2.1-2.8-1-5.1.5-1 .9-1.4 1-1.4.1 0 .5.4 1 1.4 1.1 2.3.5 5.1-1 5.1Z" fill="#FFFDF8" />
+            <path d="M3.5 14c0-1.5 2.8-2.1 5.1-1 1 .5 1.4.9 1.4 1 0 .1-.4.5-1.4 1-2.3 1.1-5.1.5-5.1-1Z" fill="#FFFDF8" />
+            <path d="M24.5 14c0 1.5-2.8 2.1-5.1 1-1-.5-1.4-.9-1.4-1 0-.1.4-.5 1.4-1 2.3-1.1 5.1-.5 5.1 1Z" fill="#FFFDF8" />
+            <path d="M6.6 6.6c1.1-1.1 3.4.5 4.2 3 .4 1.1.3 1.7.2 1.7-.1.1-.7 0-1.8-.4-2.4-.8-3.7-3.2-2.6-4.3Z" fill="#FFFDF8" />
+            <path d="M21.4 21.4c-1.1 1.1-3.4-.5-4.2-3-.4-1.1-.3-1.7-.2-1.7.1-.1.7 0 1.8.4 2.4.8 3.7 3.2 2.6 4.3Z" fill="#FFFDF8" />
+            <path d="M21.4 6.6c1.1 1.1-.5 3.4-3 4.2-1.1.4-1.7.3-1.7.2-.1-.1 0-.7.4-1.8.8-2.4 3.2-3.7 4.3-2.6Z" fill="#FFFDF8" />
+            <path d="M6.6 21.4c-1.1-1.1.5-3.4 3-4.2 1.1-.4 1.7-.3 1.7-.2.1.1 0 .7-.4 1.8-.8 2.4-3.2 3.7-4.3 2.6Z" fill="#FFFDF8" />
           </g>
-          <circle cx="12" cy="12" r="2.6" fill="#FFCF25" stroke="currentColor" strokeWidth="1.6" />
+          <circle cx="14" cy="14" r="3.1" fill="#FFCF25" stroke="currentColor" strokeWidth="1.8" />
         </svg>
       );
 
@@ -121,18 +140,18 @@ export function AnimatedButtonIcon({ icon }: AnimatedButtonIconProps) {
 
     case 'eiffel':
       return (
-        <svg className={`${styles.iconSvg} ${styles.eiffelIcon}`} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <svg className={`${styles.iconSvg} ${styles.eiffelIcon}`} viewBox="0 0 28 28" fill="none" aria-hidden="true">
           <path
-            d="M12 2.2v2.4M10.8 4.6h2.4M11 4.6c-.4 4.8-1.6 9.8-5 15.8h3.2c.6-2.1 1.6-3.1 2.8-3.1s2.2 1 2.8 3.1H18c-3.4-6-4.6-11-5-15.8"
+            d="M14 2.6v2.8M12.6 5.4h2.8M12.9 5.4c-.5 5.6-2 11.4-6 18.4h3.9c.7-2.5 1.8-3.6 3.2-3.6s2.5 1.1 3.2 3.6h3.9c-4-7-5.5-12.8-6-18.4"
             stroke="currentColor"
-            strokeWidth="1.85"
+            strokeWidth="2.05"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
           <path
-            d="M9.4 13.5h5.2M10.2 9.6h3.6M5.2 20.4h13.6"
+            d="M10.8 15.8h6.4M11.8 11.2h4.4M5.8 23.8h16.4"
             stroke="currentColor"
-            strokeWidth="1.75"
+            strokeWidth="1.95"
             strokeLinecap="round"
           />
         </svg>
@@ -140,18 +159,18 @@ export function AnimatedButtonIcon({ icon }: AnimatedButtonIconProps) {
 
     case 'book':
       return (
-        <svg className={styles.iconSvg} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <svg className={styles.iconSvg} viewBox="0 0 28 28" fill="none" aria-hidden="true">
           <path
-            d="M12 6.5C10.2 5.2 7.5 4.8 4.2 5v12.5c3.3-.2 6 .2 7.8 1.5 1.8-1.3 4.5-1.7 7.8-1.5V5c-3.3-.2-6 .2-7.8 1.5Z"
+            d="M14 7.6c-2.1-1.5-5.2-2-9.2-1.7v14.8c4-.3 7.1.2 9.2 1.7 2.1-1.5 5.2-2 9.2-1.7V5.9c-4-.3-7.1.2-9.2 1.7Z"
             stroke="currentColor"
-            strokeWidth="1.85"
+            strokeWidth="2.05"
             strokeLinejoin="round"
           />
           <path
             className={styles.bookPage}
-            d="M12 6.5v12.5M7 8.8h2.6M7 11.8h2.4"
+            d="M14 7.6v14.8M8 10.4h3.2M8 14h2.8M17 10.4h3.2"
             stroke="currentColor"
-            strokeWidth="1.7"
+            strokeWidth="1.9"
             strokeLinecap="round"
           />
         </svg>
@@ -159,56 +178,56 @@ export function AnimatedButtonIcon({ icon }: AnimatedButtonIconProps) {
 
     case 'linkedin':
       return (
-        <svg className={`${styles.iconSvg} ${styles.linkedinGlyph}`} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M6.8 8.3a1.9 1.9 0 1 1 0-3.8 1.9 1.9 0 0 1 0 3.8ZM5.2 19.2V9.8h3.2v9.4H5.2Zm5.2 0V9.8h3v1.3h.1c.5-.9 1.6-1.6 3.1-1.6 3.1 0 3.7 2 3.7 4.7v5h-3.2v-4.4c0-1.1 0-2.5-1.6-2.5-1.5 0-1.8 1.2-1.8 2.4v4.5h-3.3Z" />
+        <svg className={`${styles.iconSvg} ${styles.linkedinGlyph}`} viewBox="0 0 28 28" fill="currentColor" aria-hidden="true">
+          <path d="M7.9 9.7a2.2 2.2 0 1 1 0-4.4 2.2 2.2 0 0 1 0 4.4ZM6 22.4v-11h3.8v11H6Zm6.1 0v-11h3.5v1.5h.1c.6-1 1.9-1.8 3.6-1.8 3.6 0 4.3 2.3 4.3 5.5v5.8h-3.8v-5.1c0-1.3 0-2.9-1.8-2.9s-2.1 1.4-2.1 2.8v5.2h-3.8Z" />
         </svg>
       );
 
     case 'envelope':
       return (
-        <svg className={styles.iconSvg} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <svg className={styles.iconSvg} viewBox="0 0 28 28" fill="none" aria-hidden="true">
           <g className={styles.envelopeBody}>
             <rect
-              x="3.2"
-              y="6.2"
-              width="17.6"
-              height="12.6"
-              rx="2.4"
+              x="3.6"
+              y="7.2"
+              width="20.8"
+              height="14.8"
+              rx="2.6"
               stroke="currentColor"
-              strokeWidth="1.85"
+              strokeWidth="2.1"
             />
             <path
-              d="m4 7.5 8 5.6 8-5.6"
+              d="m4.5 8.8 9.5 6.6 9.5-6.6"
               stroke="currentColor"
-              strokeWidth="1.8"
+              strokeWidth="2"
               strokeLinecap="round"
               strokeLinejoin="round"
             />
           </g>
           <path
             className={styles.envelopeHeart}
-            d="M12 12.2c-1.5-1.1-2.5-2.1-2.5-3.1 0-.7.6-1.3 1.3-1.3.5 0 .9.3 1.2.7.3-.4.7-.7 1.2-.7.7 0 1.3.6 1.3 1.3 0 1-1 2-2.5 3.1Z"
-            fill="#F04494"
+            d="M14 14.3c-1.8-1.3-3-2.5-3-3.7 0-.8.7-1.5 1.5-1.5.6 0 1.1.4 1.5.9.4-.5.9-.9 1.5-.9.8 0 1.5.7 1.5 1.5 0 1.2-1.2 2.4-3 3.7Z"
+            fill="#D91673"
           />
         </svg>
       );
 
     case 'calendar':
       return (
-        <svg className={`${styles.iconSvg} ${styles.calendarIcon}`} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <svg className={`${styles.iconSvg} ${styles.calendarIcon}`} viewBox="0 0 28 28" fill="none" aria-hidden="true">
           <rect
-            x="3.5"
-            y="5.2"
-            width="17"
-            height="15.3"
-            rx="2.6"
+            x="4"
+            y="6"
+            width="20"
+            height="18"
+            rx="2.8"
             stroke="currentColor"
-            strokeWidth="1.85"
+            strokeWidth="2.05"
           />
           <path
-            d="M8 3.2v3.6M16 3.2v3.6M3.8 9.6h16.4M9.2 14.5l2 2 3.8-4"
+            d="M9.4 3.6v4.2M18.6 3.6v4.2M4.2 11.2h19.6M10.5 17l2.4 2.4 4.6-4.8"
             stroke="currentColor"
-            strokeWidth="1.85"
+            strokeWidth="2.05"
             strokeLinecap="round"
             strokeLinejoin="round"
           />

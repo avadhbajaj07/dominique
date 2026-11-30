@@ -1,11 +1,11 @@
 import Image from 'next/image';
 import { parentsContent } from '../data/homepageContent';
 import { verifiedLinks } from '../lib/links';
-import { Button3D } from './Button3D';
 import { HandwrittenUnderline } from './HandwrittenUnderline';
 import { HeartDoodle } from './HeartDoodle';
 import { PaperLabel } from './PaperLabel';
 import { RevealBlock } from './RevealSection';
+import { ScrapbookButton } from './ScrapbookButton';
 import { TornPaperEdge, YellowRays } from './ScrapbookDecor';
 
 export function ParentsSection() {
@@ -29,11 +29,13 @@ export function ParentsSection() {
             </div>
 
             <div className="parents-heading-wrap">
-              <h2 id="parents-heading">
-                {parentsContent.headingPrefix}{' '}
-                <HandwrittenUnderline className="handwritten-accent">
-                  {parentsContent.headingAccent}
-                </HandwrittenUnderline>
+              <h2 id="parents-heading" className="stacked-heading">
+                <span className="stacked-heading__line">{parentsContent.headingPrefix}</span>
+                <span className="stacked-heading__accent">
+                  <HandwrittenUnderline className="handwritten-accent handwritten-accent--xl">
+                    {parentsContent.headingAccent}
+                  </HandwrittenUnderline>
+                </span>
               </h2>
               <YellowRays className="parents-rays" />
               <HeartDoodle size="sm" rotation={12} className="parents-heart" />
@@ -44,9 +46,14 @@ export function ParentsSection() {
             ))}
 
             <div style={{ marginTop: 30 }}>
-              <Button3D variant="ivory" icon="chat" href={talkHref}>
+              <ScrapbookButton
+                variant="painted"
+                icon="chat"
+                rotation={1.4}
+                href={talkHref}
+              >
                 {parentsContent.ctaLabel}
-              </Button3D>
+              </ScrapbookButton>
             </div>
           </div>
 

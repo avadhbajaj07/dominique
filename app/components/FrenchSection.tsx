@@ -1,10 +1,10 @@
 import Image from 'next/image';
 import { frenchContent } from '../data/homepageContent';
 import { verifiedLinks } from '../lib/links';
-import { Button3D } from './Button3D';
 import { HandwrittenUnderline } from './HandwrittenUnderline';
 import { PaperLabel } from './PaperLabel';
 import { RevealBlock } from './RevealSection';
+import { ScrapbookButton } from './ScrapbookButton';
 import { TornPaperEdge } from './ScrapbookDecor';
 
 export function FrenchSection() {
@@ -52,11 +52,14 @@ export function FrenchSection() {
           </div>
 
           <div>
-            <h2 id="french-heading">
-              {frenchContent.headingPrefix}{' '}
-              <HandwrittenUnderline className="handwritten-accent">
-                {frenchContent.headingAccent}
-              </HandwrittenUnderline>
+            <h2 id="french-heading" className="stacked-heading">
+              <span className="stacked-heading__line">Want to brush up</span>
+              <span className="stacked-heading__line">
+                on your{' '}
+                <HandwrittenUnderline className="handwritten-accent handwritten-accent--xl">
+                  {frenchContent.headingAccent}
+                </HandwrittenUnderline>
+              </span>
             </h2>
 
             {frenchContent.paragraphs.map((text) => (
@@ -64,9 +67,14 @@ export function FrenchSection() {
             ))}
 
             <div style={{ marginTop: 30 }}>
-              <Button3D variant="raspberry" icon="eiffel" href={frenchHref}>
+              <ScrapbookButton
+                variant="lavender"
+                icon="eiffel"
+                rotation={-1.5}
+                href={frenchHref}
+              >
                 {frenchContent.ctaLabel}
-              </Button3D>
+              </ScrapbookButton>
             </div>
           </div>
         </RevealBlock>

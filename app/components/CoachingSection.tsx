@@ -1,10 +1,10 @@
 import Image from 'next/image';
 import { coachingContent } from '../data/homepageContent';
 import { verifiedLinks } from '../lib/links';
-import { Button3D } from './Button3D';
 import { HandwrittenUnderline } from './HandwrittenUnderline';
 import { PaperLabel } from './PaperLabel';
 import { RevealBlock } from './RevealSection';
+import { ScrapbookButton } from './ScrapbookButton';
 import { TornPaperEdge } from './ScrapbookDecor';
 
 export function CoachingSection() {
@@ -38,11 +38,14 @@ export function CoachingSection() {
               </PaperLabel>
             </div>
 
-            <h2 id="coaching-heading">
-              {coachingContent.headingPrefix}{' '}
-              <HandwrittenUnderline className="handwritten-accent">
-                {coachingContent.headingAccent}
-              </HandwrittenUnderline>
+            <h2 id="coaching-heading" className="stacked-heading">
+              <span className="stacked-heading__line">1:1 life coaching</span>
+              <span className="stacked-heading__line">to help you</span>
+              <span className="stacked-heading__accent">
+                <HandwrittenUnderline className="handwritten-accent handwritten-accent--xl">
+                  own your 20s.
+                </HandwrittenUnderline>
+              </span>
             </h2>
 
             <p>{coachingContent.intro}</p>
@@ -70,9 +73,14 @@ export function CoachingSection() {
             <p className="coaching-custom">{coachingContent.customNote}</p>
 
             <div className="coaching-cta-row">
-              <Button3D variant="ivory" icon="sparkles" href={coachingHref}>
+              <ScrapbookButton
+                variant="yellow"
+                icon="plant"
+                rotation={-1.2}
+                href={coachingHref}
+              >
                 {coachingContent.ctaLabel}
-              </Button3D>
+              </ScrapbookButton>
               <PaperLabel variant="lavender" size="sm" rotation={1.8}>
                 Tailored 1:1 support
               </PaperLabel>

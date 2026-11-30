@@ -1,18 +1,46 @@
 import type { Metadata } from 'next';
-import { Caveat, DM_Sans, Fraunces } from 'next/font/google';
+import {
+  Caveat,
+  DM_Sans,
+  Fraunces,
+  Kalam,
+  Patrick_Hand,
+  Permanent_Marker,
+} from 'next/font/google';
 import './globals.css';
 
 const fraunces = Fraunces({
   subsets: ['latin'],
-  weight: ['600', '700'],
+  weight: ['700'],
   variable: '--font-fraunces',
   display: 'swap',
 });
 
 const caveat = Caveat({
   subsets: ['latin'],
-  weight: ['600', '700'],
+  weight: ['700'],
   variable: '--font-caveat',
+  display: 'swap',
+});
+
+const kalam = Kalam({
+  subsets: ['latin'],
+  weight: ['700'],
+  variable: '--font-kalam',
+  display: 'swap',
+});
+
+const permanentMarker = Permanent_Marker({
+  subsets: ['latin'],
+  weight: ['400'],
+  variable: '--font-marker',
+  display: 'swap',
+});
+
+const patrickHand = Patrick_Hand({
+  subsets: ['latin'],
+  weight: ['400'],
+  variable: '--font-patrick',
   display: 'swap',
 });
 
@@ -100,7 +128,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${caveat.variable} ${dmSans.variable}`}
+      className={`${fraunces.variable} ${caveat.variable} ${kalam.variable} ${permanentMarker.variable} ${patrickHand.variable} ${dmSans.variable}`}
     >
       <body>
         <script

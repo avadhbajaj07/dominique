@@ -1,0 +1,370 @@
+.btn {
+  --sb-rot: -1.5deg;
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+  color: #35163f;
+  font-family: var(--font-kalam), cursive;
+  font-weight: 700;
+  line-height: 1.15;
+  text-decoration: none;
+  cursor: pointer;
+  transform: rotate(var(--sb-rot));
+  transition:
+    transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.3s ease;
+}
+
+.sizePrimary {
+  min-height: 56px;
+  padding: 15px 34px;
+  font-size: clamp(23px, 2vw, 27px);
+}
+
+.sizeSecondary {
+  min-height: 48px;
+  padding: 12px 26px;
+  font-size: clamp(20px, 1.6vw, 23px);
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-4px) rotate(0deg) scale(1.035);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(0) rotate(var(--sb-rot)) scale(0.97);
+  transition-duration: 0.12s;
+}
+
+.btn:focus-visible {
+  outline: 3px solid #35163f;
+  outline-offset: 6px;
+  border-radius: 8px;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.paperBg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  z-index: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 5px 10px rgba(53, 22, 63, 0.12));
+  transition: filter 0.36s ease;
+}
+
+.btn:hover:not(:disabled) .paperBg {
+  filter: drop-shadow(0 9px 16px rgba(53, 22, 63, 0.18));
+}
+
+.btn:active:not(:disabled) .paperBg {
+  filter: drop-shadow(0 2px 5px rgba(53, 22, 63, 0.1));
+}
+
+.variantIvory .paperBg,
+.variantTape .paperBg {
+  filter: none;
+}
+
+.variantIvory:hover:not(:disabled) .paperBg,
+.variantTape:hover:not(:disabled) .paperBg {
+  filter: drop-shadow(0 4px 10px rgba(53, 22, 63, 0.1));
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.label {
+  white-space: normal;
+  text-align: center;
+}
+
+.iconWrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.iconSvg {
+  width: 26px;
+  height: 26px;
+  display: block;
+  overflow: visible;
+}
+
+.iconImg {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  display: block;
+}
+
+.sizeSecondary .iconSvg,
+.sizeSecondary .iconImg {
+  width: 22px;
+  height: 22px;
+}
+
+/* Variant-Specific Adjustments */
+.variantPainted,
+.variantPink,
+.variantYellow,
+.variantBlue,
+.variantLavender,
+.variantIvory,
+.variantTape {
+  color: #35163f;
+}
+
+.variantPainted {
+  padding-inline: 38px;
+}
+
+.variantIvory {
+  padding: 18px 40px;
+}
+
+.variantTape {
+  padding: 16px 38px;
+}
+
+.variantHandwritten {
+  font-family: var(--font-caveat), cursive;
+  font-size: clamp(28px, 2.5vw, 34px);
+  color: #35163f;
+  padding: 6px 8px 14px;
+  min-height: 48px;
+}
+
+.handwrittenSwoosh {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 14px;
+  object-fit: fill;
+  z-index: 0;
+  pointer-events: none;
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.variantHandwritten:hover:not(:disabled) .handwrittenSwoosh {
+  transform: scaleX(1.05);
+}
+
+/* Hand-Drawn Icon Hover / Focus Animations */
+.rocketShip {
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rocketTrail {
+  opacity: 0.65;
+  transform-origin: center;
+  transition: transform 0.38s ease, opacity 0.3s ease;
+}
+
+.btn:is(:hover, :focus-visible) .rocketShip {
+  transform: translate(3px, -3px);
+}
+
+.btn:is(:hover, :focus-visible) .rocketTrail {
+  opacity: 1;
+  transform: scale(1.25) translate(-1px, 1px);
+}
+
+.plantStem,
+.plantLeafLeft,
+.plantLeafRight {
+  transform-origin: 14px 20px;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn:is(:hover, :focus-visible) .plantStem {
+  transform: scaleY(1.06);
+}
+
+.btn:is(:hover, :focus-visible) .plantLeafLeft {
+  transform: rotate(-7deg) scale(1.06);
+}
+
+.btn:is(:hover, :focus-visible) .plantLeafRight {
+  transform: rotate(7deg) scale(1.06);
+}
+
+.bubbleBack {
+  transform-origin: center;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bubbleFront {
+  transform-origin: center;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1) 45ms;
+}
+
+.bubbleDots {
+  transition: transform 0.38s ease;
+}
+
+.btn:is(:hover, :focus-visible) .bubbleBack {
+  transform: translate(1.5px, -1.5px) rotate(4deg);
+}
+
+.btn:is(:hover, :focus-visible) .bubbleFront {
+  transform: translate(-1.5px, 1px) rotate(-4deg);
+}
+
+.btn:is(:hover, :focus-visible) .bubbleDots {
+  transform: scale(1.1);
+}
+
+.daisyPetals {
+  transform-origin: 14px 14px;
+  transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn:is(:hover, :focus-visible) .daisyPetals {
+  transform: rotate(36deg) scale(1.08);
+}
+
+.btn:is(:hover, :focus-visible) .animHeart {
+  animation: scrapbook-heartbeat 0.55s ease-in-out;
+}
+
+@keyframes scrapbook-heartbeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scale(1.18);
+  }
+  60% {
+    transform: scale(0.97);
+  }
+  80% {
+    transform: scale(1.1);
+  }
+}
+
+.eiffelIcon {
+  transform-origin: bottom center;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn:is(:hover, :focus-visible) .eiffelIcon {
+  transform: rotate(7deg) scale(1.06);
+}
+
+.bookPage {
+  transform-origin: 14px 14px;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn:is(:hover, :focus-visible) .bookPage {
+  transform: skewY(-5deg) scaleX(0.92);
+}
+
+.linkedinGlyph {
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn:is(:hover, :focus-visible) .linkedinGlyph {
+  transform: translateY(-2.5px) scale(1.06);
+}
+
+.envelopeBody {
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.envelopeHeart {
+  transform-origin: 14px 12px;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn:is(:hover, :focus-visible) .envelopeBody {
+  transform: translateY(-2px);
+}
+
+.btn:is(:hover, :focus-visible) .envelopeHeart {
+  transform: translateY(-3px) scale(1.14);
+}
+
+.calendarIcon {
+  transform-origin: center;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn:is(:hover, :focus-visible) .calendarIcon {
+  transform: translateY(-2.5px) rotate(-3deg);
+}
+
+@media (max-width: 768px) {
+  .sizePrimary {
+    min-height: 48px;
+    padding: 13px 26px;
+    font-size: 21px;
+  }
+
+  .sizeSecondary {
+    min-height: 48px;
+    padding: 11px 22px;
+    font-size: 19px;
+  }
+
+  .variantIvory {
+    padding: 14px 28px;
+  }
+
+  .variantTape {
+    padding: 13px 26px;
+  }
+
+  .iconSvg,
+  .iconImg {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .paperBg,
+  .handwrittenSwoosh,
+  .rocketShip,
+  .rocketTrail,
+  .plantStem,
+  .plantLeafLeft,
+  .plantLeafRight,
+  .bubbleBack,
+  .bubbleFront,
+  .bubbleDots,
+  .daisyPetals,
+  .eiffelIcon,
+  .bookPage,
+  .linkedinGlyph,
+  .envelopeBody,
+  .envelopeHeart,
+  .calendarIcon {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+}

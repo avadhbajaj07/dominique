@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { insightsContent, type InsightArticle } from '../data/homepageContent';
 import { verifiedLinks } from '../lib/links';
-import { Button3D } from './Button3D';
 import { RevealBlock } from './RevealSection';
+import { ScrapbookButton } from './ScrapbookButton';
 import { TornPaperEdge } from './ScrapbookDecor';
 
 export function InsightsSection() {
@@ -74,23 +74,29 @@ export function InsightsSection() {
                   <p>{article.excerpt}</p>
                 </div>
 
-                <Button3D
-                  variant="ivory"
+                <ScrapbookButton
+                  variant="tape"
                   icon="book"
-                  size="sm"
+                  size="secondary"
+                  rotation={-1.2}
                   onClick={() => setSelectedArticle(article)}
                 >
                   Read full essay
-                </Button3D>
+                </ScrapbookButton>
               </article>
             ))}
           </div>
 
           {verifiedLinks.linkedin && (
             <div className="insights-footer">
-              <Button3D variant="ivory" icon="linkedin" href={verifiedLinks.linkedin}>
+              <ScrapbookButton
+                variant="handwritten"
+                icon="linkedin"
+                rotation={-0.8}
+                href={verifiedLinks.linkedin}
+              >
                 Connect on LinkedIn
-              </Button3D>
+              </ScrapbookButton>
             </div>
           )}
         </RevealBlock>

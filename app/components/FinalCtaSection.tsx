@@ -3,10 +3,10 @@
 import { useState } from 'react';
 import { finalCtaContent } from '../data/homepageContent';
 import { verifiedLinks } from '../lib/links';
-import { Button3D } from './Button3D';
 import { HandwrittenUnderline } from './HandwrittenUnderline';
 import { HeartDoodle } from './HeartDoodle';
 import { RevealBlock } from './RevealSection';
+import { ScrapbookButton } from './ScrapbookButton';
 import {
   FloralCornerAccent,
   TornPaperEdge,
@@ -43,27 +43,25 @@ export function FinalCtaSection() {
 
           <div>
             {contactHref ? (
-              <Button3D
-                variant="plum"
+              <ScrapbookButton
+                variant="ivory"
                 icon="envelope"
-                size="lg"
-                magnetic
+                rotation={-1.2}
                 href={contactHref}
               >
                 {finalCtaContent.ctaLabel}
-              </Button3D>
+              </ScrapbookButton>
             ) : (
               <div>
-                <Button3D
-                  variant="plum"
+                <ScrapbookButton
+                  variant="ivory"
                   icon="envelope"
-                  size="lg"
-                  magnetic
+                  rotation={-1.2}
                   ariaExpanded={showPendingNotice}
                   onClick={() => setShowPendingNotice((prev) => !prev)}
                 >
                   {finalCtaContent.ctaLabel}
-                </Button3D>
+                </ScrapbookButton>
                 {showPendingNotice && (
                   <p className="closing-prelaunch-note" role="status">
                     Direct booking &amp; contact link is being connected prior to launch.
