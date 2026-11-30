@@ -186,24 +186,38 @@ p:last-child {
   margin: 0 0 20px;
 }
 
-/* Handmade Textured Canvas & Smooth Dissolving Paper Surfaces */
+/* Top Reading Progress Bar */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 90;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--raspberry-pink), var(--sunshine-yellow));
+  transform-origin: left center;
+  transform: scaleX(var(--page-progress, 0));
+  will-change: transform;
+}
+
+/* Handmade Textured Canvas & Seamless Dissolving Paper Surfaces */
 .paper-section {
   position: relative;
   padding-block: var(--section-py-desktop);
   background-color: var(--paper-bg);
   background-image:
     url('/decorations/paper-grain.svg'),
-    radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.16), transparent 58%),
     linear-gradient(
       180deg,
       var(--paper-bg) 0%,
-      var(--paper-bg) 56%,
-      color-mix(in srgb, var(--paper-bg) 76%, var(--next-paper, var(--paper-bg))) 70%,
-      color-mix(in srgb, var(--paper-bg) 44%, var(--next-paper, var(--paper-bg))) 83%,
-      color-mix(in srgb, var(--paper-bg) 14%, var(--next-paper, var(--paper-bg))) 93%,
+      var(--paper-bg) 44%,
+      color-mix(in srgb, var(--paper-bg) 82%, var(--next-paper, var(--paper-bg))) 62%,
+      color-mix(in srgb, var(--paper-bg) 52%, var(--next-paper, var(--paper-bg))) 76%,
+      color-mix(in srgb, var(--paper-bg) 22%, var(--next-paper, var(--paper-bg))) 89%,
       var(--next-paper, var(--paper-bg)) 100%
     );
-  background-size: 240px 240px, 100% 100%, 100% 100%;
+  background-size: 256px 256px, 100% 100%;
   isolation: isolate;
 }
 
@@ -216,18 +230,18 @@ p:last-child {
   --next-paper: var(--sky-blue);
   background-color: #ffebab;
   background-image:
-    linear-gradient(180deg, #ffebab 0%, rgba(255, 235, 171, 0) 56px),
+    linear-gradient(180deg, #ffebab 0%, rgba(255, 235, 171, 0) 48px),
     url('/decorations/paper-grain.svg'),
     linear-gradient(
       180deg,
       var(--butter-yellow) 0%,
-      var(--butter-yellow) 56%,
-      color-mix(in srgb, var(--butter-yellow) 76%, var(--sky-blue)) 70%,
-      color-mix(in srgb, var(--butter-yellow) 44%, var(--sky-blue)) 83%,
-      color-mix(in srgb, var(--butter-yellow) 14%, var(--sky-blue)) 93%,
+      var(--butter-yellow) 44%,
+      color-mix(in srgb, var(--butter-yellow) 82%, var(--sky-blue)) 62%,
+      color-mix(in srgb, var(--butter-yellow) 52%, var(--sky-blue)) 76%,
+      color-mix(in srgb, var(--butter-yellow) 22%, var(--sky-blue)) 89%,
       var(--sky-blue) 100%
     );
-  background-size: 100% 100%, 240px 240px, 100% 100%;
+  background-size: 100% 100%, 256px 256px, 100% 100%;
 }
 .paper-lavender {
   --paper-bg: var(--lavender);
@@ -336,10 +350,8 @@ p:last-child {
   position: relative;
   z-index: 30;
   background-color: var(--rose-pink);
-  background-image:
-    url('/decorations/paper-grain.svg'),
-    radial-gradient(circle at 18% 22%, rgba(255, 255, 255, 0.22), transparent 52%);
-  background-size: 240px 240px, 100% 100%;
+  background-image: url('/decorations/paper-grain.svg');
+  background-size: 256px 256px;
 }
 
 .header-inner {
@@ -445,9 +457,14 @@ p:last-child {
   background-color: var(--rose-pink);
   background-image:
     url('/decorations/paper-grain.svg'),
-    radial-gradient(circle at 18% 22%, rgba(255, 255, 255, 0.22), transparent 52%),
-    linear-gradient(180deg, var(--rose-pink) 0%, var(--rose-pink) 82%, var(--butter-yellow) 100%);
-  background-size: 240px 240px, 100% 100%, 100% 100%;
+    linear-gradient(
+      180deg,
+      var(--rose-pink) 0%,
+      var(--rose-pink) 72%,
+      color-mix(in srgb, var(--rose-pink) 48%, var(--butter-yellow)) 88%,
+      var(--butter-yellow) 100%
+    );
+  background-size: 256px 256px, 100% 100%;
   min-height: clamp(620px, 56.25vw, 840px);
   display: flex;
   align-items: center;
@@ -861,6 +878,14 @@ p:last-child {
 
 .testimonial-stage {
   position: relative;
+  touch-action: pan-y;
+}
+
+.testimonial-deck {
+  display: grid;
+  perspective: 1300px;
+  transform-style: preserve-3d;
+  align-items: center;
 }
 
 .testimonial-note {
@@ -876,7 +901,40 @@ p:last-child {
     19% 100%, 9% 99%, 0% 100%,
     0.7% 84%, 0% 66%, 0.6% 48%, 0% 28%, 0.7% 13%
   );
-  transition: opacity 0.25s ease;
+}
+
+.testimonial-note--3d {
+  grid-area: 1 / 1;
+  transition:
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.45s ease,
+    box-shadow 0.45s ease;
+  will-change: transform, opacity;
+}
+
+.testimonial-note--3d[data-slot='active'] {
+  transform: translate3d(0, 0, 0) rotateY(0deg) rotateZ(0deg) scale(1);
+  opacity: 1;
+  z-index: 3;
+}
+
+.testimonial-note--3d[data-slot='prev'] {
+  transform: translate3d(-14%, 14px, -90px) rotateY(9deg) rotateZ(-2.6deg) scale(0.9);
+  opacity: 0.56;
+  z-index: 1;
+  cursor: pointer;
+}
+
+.testimonial-note--3d[data-slot='next'] {
+  transform: translate3d(14%, 14px, -90px) rotateY(-9deg) rotateZ(2.6deg) scale(0.9);
+  opacity: 0.56;
+  z-index: 1;
+  cursor: pointer;
+}
+
+.testimonial-note--3d[data-slot='prev']:hover,
+.testimonial-note--3d[data-slot='next']:hover {
+  opacity: 0.8;
 }
 
 .author-ribbon {
@@ -1104,6 +1162,7 @@ p:last-child {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 32px;
+  perspective: 1100px;
 }
 
 .insight-card {
@@ -1119,11 +1178,14 @@ p:last-child {
     88% 98.9%, 75% 100%, 61% 98.8%, 48% 100%, 34% 98.9%, 20% 100%, 8% 99%, 0% 100%,
     0.7% 75%, 0% 48%, 0.6% 22%
   );
-  transition: transform 0.26s ease, box-shadow 0.26s ease;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease;
 }
 
 .insight-card:hover {
-  transform: translateY(-4px);
+  transform: translate3d(0, -6px, 12px) rotateX(2.5deg) rotateZ(-0.6deg);
+  box-shadow: 0 18px 36px rgba(53, 22, 63, 0.13);
 }
 
 .insight-date {
@@ -1408,18 +1470,59 @@ p:last-child {
   color: var(--plum-muted);
 }
 
-/* Entrance Reveal & Keyframes */
+/* Entrance Reveal, 3D Scroll Parallax & Keyframes */
 .reveal-block {
   opacity: 0;
-  transform: translateY(18px);
+  transform: translateY(20px);
   transition:
-    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal-block.is-visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+[data-parallax='collage'] {
+  transform: perspective(1200px)
+    translate3d(0, calc(var(--p, 0) * -22px), 0)
+    rotateX(calc(var(--p, 0) * 2.5deg))
+    rotateZ(calc(var(--p, 0) * -1.1deg));
+  will-change: transform;
+}
+
+[data-parallax='collage-reverse'] {
+  transform: perspective(1200px)
+    translate3d(0, calc(var(--p, 0) * -22px), 0)
+    rotateX(calc(var(--p, 0) * 2.5deg))
+    rotateZ(calc(var(--p, 0) * 1.1deg));
+  will-change: transform;
+}
+
+[data-parallax='tower'] {
+  transform: translate3d(0, calc(var(--p, 0) * -28px), 0);
+  will-change: transform;
+}
+
+[data-parallax='plane'] {
+  transform: translate3d(calc(var(--p, 0) * 26px), calc(var(--p, 0) * -10px), 0);
+  will-change: transform;
+}
+
+[data-parallax='float'] {
+  transform: translate3d(0, calc(var(--p, 0) * -12px), 0) rotate(-1.5deg);
+  will-change: transform;
+}
+
+.challenge-card:nth-child(2),
+.benefit-card:nth-child(2) {
+  transition-delay: 80ms;
+}
+
+.challenge-card:nth-child(3),
+.benefit-card:nth-child(3) {
+  transition-delay: 160ms;
 }
 
 @keyframes gentle-float {
@@ -1584,10 +1687,34 @@ p:last-child {
 
   .split-grid,
   .challenges-grid,
-  .insights-grid,
   .footer-grid {
     grid-template-columns: 1fr;
     gap: 32px;
+  }
+
+  .insights-grid {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    grid-auto-columns: 84%;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 12px;
+    margin-inline: calc(var(--gutter-mobile) * -1);
+    padding-inline: var(--gutter-mobile);
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .insight-card {
+    scroll-snap-align: center;
+  }
+
+  .testimonial-note--3d[data-slot='prev'],
+  .testimonial-note--3d[data-slot='next'] {
+    opacity: 0;
+    pointer-events: none;
+    transform: translate3d(0, 12px, -60px) scale(0.92);
   }
 
   .parents-grid .collage-frame {
@@ -1658,8 +1785,9 @@ p:last-child {
     transition-duration: 0.01ms !important;
   }
 
-  .reveal-block {
+  .reveal-block,
+  [data-parallax] {
     opacity: 1;
-    transform: none;
+    transform: none !important;
   }
 }

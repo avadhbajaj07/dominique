@@ -46,7 +46,7 @@ export function ParentsSection() {
             </div>
           </div>
 
-          <div className="collage-frame">
+          <div className="collage-frame" data-parallax="collage-reverse">
             <Image
               src="/images/coaching-collage.webp"
               alt="Dominique Vellutini in a warm, open outdoor conversation framed by purple blossoms and torn paper"

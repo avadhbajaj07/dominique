@@ -6,6 +6,7 @@ import { FrenchSection } from './components/FrenchSection';
 import { HeroSection } from './components/HeroSection';
 import { InsightsSection } from './components/InsightsSection';
 import { ParentsSection } from './components/ParentsSection';
+import { ScrollMotionController } from './components/ScrollMotionController';
 import { SiteFooter } from './components/SiteFooter';
 import { SiteHeader } from './components/SiteHeader';
 import { TestimonialsSection } from './components/TestimonialsSection';
@@ -17,6 +18,7 @@ export default function HomePage() {
         Skip to main content
       </a>
 
+      <ScrollMotionController />
       <SiteHeader />
 
       <main id="main">

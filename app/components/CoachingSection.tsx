@@ -18,7 +18,7 @@ export function CoachingSection() {
 
       <div className="container">
         <RevealBlock className="split-grid">
-          <div className="collage-frame">
+          <div className="collage-frame" data-parallax="collage">
             <Image
               src="/images/parents-collage.webp"
               alt="Dominique Vellutini in a 1:1 coaching session discussing goals at an outdoor table, framed by torn paper notes and a binder clip"

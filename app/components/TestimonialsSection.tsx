@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { useState, type KeyboardEvent } from 'react';
+import { useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import { testimonialsContent } from '../data/homepageContent';
 import { RevealBlock } from './RevealSection';
 import { TornPaperEdge } from './ScrapbookDecor';
@@ -11,18 +11,13 @@ const EXCERPT_THRESHOLD = 460;
 export function TestimonialsSection() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [expanded, setExpanded] = useState(false);
+  const dragStartX = useRef<number | null>(null);
 
   const items = testimonialsContent.items;
-  const active = items[activeIndex];
-  const isLong = active.quote.length > EXCERPT_THRESHOLD;
-
-  const displayQuote =
-    !isLong || expanded
-      ? active.quote
-      : `${active.quote.slice(0, EXCERPT_THRESHOLD).replace(/\s+\S*$/, '')}…`;
+  const total = items.length;
 
   const goTo = (index: number) => {
-    const next = (index + items.length) % items.length;
+    const next = (index + total) % total;
     setActiveIndex(next);
     setExpanded(false);
   };
@@ -37,6 +32,20 @@ export function TestimonialsSection() {
     }
   };
 
+  const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === 'mouse' && event.button !== 0) return;
+    dragStartX.current = event.clientX;
+  };
+
+  const handlePointerUp = (event: PointerEvent<HTMLDivElement>) => {
+    if (dragStartX.current === null) return;
+    const deltaX = event.clientX - dragStartX.current;
+    dragStartX.current = null;
+    if (Math.abs(deltaX) > 48) {
+      goTo(deltaX < 0 ? activeIndex + 1 : activeIndex - 1);
+    }
+  };
+
   return (
     <section
       id="testimonials"
@@ -47,7 +56,7 @@ export function TestimonialsSection() {
 
       <div className="container">
         <RevealBlock className="testimonials-wrap">
-          <div className="testimonials-sticky-heading">
+          <div className="testimonials-sticky-heading" data-parallax="float">
             <Image
               src="/decorations/sticky-note-pin.webp"
               alt=""
@@ -75,47 +84,67 @@ export function TestimonialsSection() {
             aria-roledescription="carousel"
             aria-label="Client testimonials"
             onKeyDown={handleKeyDown}
+            onPointerDown={handlePointerDown}
+            onPointerUp={handlePointerUp}
           >
-            <article
-              key={active.id}
-              className="testimonial-note"
-              aria-live="polite"
-              aria-atomic="true"
-            >
-              <div className="author-ribbon">
-                <Image
-                  src={active.labelStripSrc}
-                  alt=""
-                  width={active.labelStripWidth}
-                  height={active.labelStripHeight}
-                  aria-hidden="true"
-                />
-                <span>{active.name}</span>
-              </div>
+            <div className="testimonial-deck">
+              {items.map((item, idx) => {
+                const offset = (idx - activeIndex + total) % total;
+                const slot =
+                  offset === 0 ? 'active' : offset === 1 ? 'next' : 'prev';
+                const isActive = slot === 'active';
+                const isLong = item.quote.length > EXCERPT_THRESHOLD;
+                const displayQuote =
+                  !isLong || (isActive && expanded)
+                    ? item.quote
+                    : `${item.quote.slice(0, EXCERPT_THRESHOLD).replace(/\s+\S*$/, '')}…`;
 
-              <span className="testimonial-quote-mark" aria-hidden="true">
-                “
-              </span>
+                return (
+                  <article
+                    key={item.id}
+                    className="testimonial-note testimonial-note--3d"
+                    data-slot={slot}
+                    aria-hidden={!isActive}
+                    aria-live={isActive ? 'polite' : undefined}
+                    onClick={!isActive ? () => goTo(idx) : undefined}
+                  >
+                    <div className="author-ribbon">
+                      <Image
+                        src={item.labelStripSrc}
+                        alt=""
+                        width={item.labelStripWidth}
+                        height={item.labelStripHeight}
+                        aria-hidden="true"
+                      />
+                      <span>{item.name}</span>
+                    </div>
 
-              {active.headline && (
-                <h3 className="testimonial-headline">{active.headline}</h3>
-              )}
+                    <span className="testimonial-quote-mark" aria-hidden="true">
+                      “
+                    </span>
 
-              <blockquote className="testimonial-blockquote">
-                {displayQuote}
-              </blockquote>
+                    {item.headline && (
+                      <h3 className="testimonial-headline">{item.headline}</h3>
+                    )}
 
-              {isLong && (
-                <button
-                  type="button"
-                  className="read-more-btn"
-                  aria-expanded={expanded}
-                  onClick={() => setExpanded((prev) => !prev)}
-                >
-                  {expanded ? 'Show less' : 'Read full testimonial'}
-                </button>
-              )}
-            </article>
+                    <blockquote className="testimonial-blockquote">
+                      {displayQuote}
+                    </blockquote>
+
+                    {isLong && isActive && (
+                      <button
+                        type="button"
+                        className="read-more-btn"
+                        aria-expanded={expanded}
+                        onClick={() => setExpanded((prev) => !prev)}
+                      >
+                        {expanded ? 'Show less' : 'Read full testimonial'}
+                      </button>
+                    )}
+                  </article>
+                );
+              })}
+            </div>
 
             <div className="carousel-controls">
               <button

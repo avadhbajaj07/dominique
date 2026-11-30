@@ -18,7 +18,7 @@ export function AboutSection() {
 
       <div className="container">
         <RevealBlock className="split-grid">
-          <div className="about-portrait-wrap">
+          <div className="about-portrait-wrap" data-parallax="collage">
             <Image
               src="/images/about-staircase.webp"
               alt="Dominique Vellutini laughing on a bright wooden staircase, framed by yellow lilies, eucalyptus, and torn paper edges"
@@ -49,7 +49,7 @@ export function AboutSection() {
             <div className="about-footer-row">
               <CTAButton href={aboutHref}>{aboutContent.ctaLabel}</CTAButton>
 
-              <div className="travel-doodle" aria-hidden="true">
+              <div className="travel-doodle" aria-hidden="true" data-parallax="plane">
                 <Image
                   src="/decorations/airplane-loop.webp"
                   alt=""

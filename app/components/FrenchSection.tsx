@@ -33,6 +33,7 @@ export function FrenchSection() {
                 width={666}
                 height={1100}
                 className="french-tower"
+                data-parallax="tower"
               />
               <Image
                 src="/decorations/french-flag.webp"
