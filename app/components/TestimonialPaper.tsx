@@ -12,10 +12,13 @@ interface TestimonialPaperProps {
   rotation?: number;
   tapeRotation?: number;
   staggerIndex?: number;
+  slot?: 'active' | 'prev' | 'next';
+  isActive?: boolean;
+  onSelect?: () => void;
   className?: string;
 }
 
-const EXCERPT_THRESHOLD = 360;
+const EXCERPT_THRESHOLD = 460;
 
 export function TestimonialPaper({
   author,
@@ -25,12 +28,15 @@ export function TestimonialPaper({
   rotation = 0,
   tapeRotation = 0,
   staggerIndex = 0,
+  slot = 'active',
+  isActive = true,
+  onSelect,
   className = '',
 }: TestimonialPaperProps) {
   const [expanded, setExpanded] = useState(false);
   const isLong = quote.length > EXCERPT_THRESHOLD;
   const displayQuote =
-    !isLong || expanded
+    !isLong || (isActive && expanded)
       ? quote
       : `${quote.slice(0, EXCERPT_THRESHOLD).replace(/\s+\S*$/, '')}…`;
 
@@ -41,13 +47,17 @@ export function TestimonialPaper({
 
   return (
     <article
-      className={`testimonial-paper-card ${className}`.trim()}
+      className={`testimonial-paper-card testimonial-paper-card--carousel ${className}`.trim()}
+      data-slot={slot}
+      aria-hidden={!isActive}
+      aria-live={isActive ? 'polite' : undefined}
+      onClick={!isActive && onSelect ? onSelect : undefined}
       style={style}
     >
       <MaskingTape rotation={tapeRotation} />
 
       <img
-        src="/decorations/testimonial-paper.webp"
+        src="/decorations/torn-cream-paper.webp"
         alt=""
         width={1536}
         height={1024}
@@ -77,12 +87,15 @@ export function TestimonialPaper({
           {displayQuote}
         </blockquote>
 
-        {isLong && (
+        {isLong && isActive && (
           <button
             type="button"
             className="read-more-btn"
             aria-expanded={expanded}
-            onClick={() => setExpanded((prev) => !prev)}
+            onClick={(e) => {
+              e.stopPropagation();
+              setExpanded((prev) => !prev);
+            }}
           >
             {expanded ? 'Show less' : 'Read full testimonial'}
           </button>

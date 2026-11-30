@@ -15,9 +15,9 @@ const CARD_CONFIG: Array<{
   rotation: number;
   tapeRotation: number;
 }> = [
-  { labelVariant: 'pink', rotation: -2, tapeRotation: -4 },
+  { labelVariant: 'pink', rotation: -1.5, tapeRotation: -4 },
   { labelVariant: 'blue', rotation: 1, tapeRotation: 5 },
-  { labelVariant: 'lavender', rotation: -1.5, tapeRotation: -3 },
+  { labelVariant: 'lavender', rotation: -1.2, tapeRotation: -3 },
 ];
 
 export function TestimonialsSection() {
@@ -78,7 +78,7 @@ export function TestimonialsSection() {
           </div>
 
           <div
-            className="testimonials-grid"
+            className="testimonials-carousel"
             role="region"
             aria-roledescription="carousel"
             aria-label="Client testimonials"
@@ -86,31 +86,31 @@ export function TestimonialsSection() {
             onPointerDown={handlePointerDown}
             onPointerUp={handlePointerUp}
           >
-            <div className="testimonials-track">
+            <div className="testimonials-deck">
               {items.map((item, idx) => {
                 const cfg = CARD_CONFIG[idx % CARD_CONFIG.length];
-                const isActive = idx === activeIndex;
+                const offset = (idx - activeIndex + total) % total;
+                const slot =
+                  offset === 0 ? 'active' : offset === 1 ? 'next' : 'prev';
 
                 return (
-                  <div
+                  <TestimonialPaper
                     key={item.id}
-                    className={`testimonial-slide ${isActive ? 'is-active' : ''}`}
-                  >
-                    <TestimonialPaper
-                      author={item.name}
-                      labelVariant={cfg.labelVariant}
-                      headline={item.headline}
-                      quote={item.quote}
-                      rotation={cfg.rotation}
-                      tapeRotation={cfg.tapeRotation}
-                      staggerIndex={idx}
-                    />
-                  </div>
+                    author={item.name}
+                    labelVariant={cfg.labelVariant}
+                    headline={item.headline}
+                    quote={item.quote}
+                    rotation={cfg.rotation}
+                    tapeRotation={cfg.tapeRotation}
+                    slot={slot}
+                    isActive={slot === 'active'}
+                    onSelect={() => goTo(idx)}
+                  />
                 );
               })}
             </div>
 
-            <div className="carousel-controls carousel-controls--mobile">
+            <div className="carousel-controls">
               <button
                 type="button"
                 className="carousel-arrow"
