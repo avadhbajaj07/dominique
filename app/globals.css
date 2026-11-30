@@ -3066,3 +3066,92 @@ p:last-child {
     --tip-rot: 0deg;
   }
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   INNER PAGE FONT COLOUR OVERRIDES
+   Body text on inner pages (About, Coaching, French, Connect)
+   uses a richer dark charcoal for better contrast on paper.
+   Headings stay deep plum. Accent/script stays raspberry.
+   ═══════════════════════════════════════════════════════════════ */
+
+:root {
+  --inner-body-ink: #1a1a2e;
+}
+
+/* All body paragraphs on inner pages */
+.about-section .about-body,
+.about-section .about-lead,
+.about-section .about-tip-card__desc,
+.about-section p:not(.about-accent):not(.about-tips-closing):not(.coaching-cta-kicker):not(.coaching-list-heading),
+.french-section .about-body,
+.french-section .about-lead,
+.french-section p:not(.about-accent):not(.coaching-cta-kicker),
+.connect-section .about-body,
+.connect-section p:not(.about-accent) {
+  color: var(--inner-body-ink);
+}
+
+/* Clean card body text */
+.scrapbook-clean-card .about-body,
+.scrapbook-clean-card p:not(.about-accent):not(.coaching-cta-kicker):not(.coaching-list-heading),
+.scrapbook-invitation-card .about-body,
+.scrapbook-invitation-card p:not(.about-accent) {
+  color: var(--inner-body-ink);
+}
+
+/* Tip card description */
+.about-tip-card__desc {
+  color: var(--inner-body-ink);
+}
+
+/* Bullet / list items inside inner page sections */
+.about-section .scrapbook-bullets li,
+.about-section .scrapbook-checklist li,
+.french-section .scrapbook-bullets li,
+.french-section .scrapbook-checklist li {
+  color: var(--inner-body-ink);
+}
+
+/* Scrapbook bullets text colour */
+.scrapbook-clean-card ul li,
+.scrapbook-clean-card ol li {
+  color: var(--inner-body-ink);
+}
+
+/* FAQ answer text */
+.faq-answer,
+.faq-answer p {
+  color: var(--inner-body-ink);
+}
+
+/* Connect / Let's Connect sidebar info text */
+.connect-info-text,
+.connect-sidebar p {
+  color: var(--inner-body-ink);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   IMAGE DISPLAY FIX
+   Ensure floated scrapbook images sit cleanly on paper with
+   no white background bleed. next/image wraps in a <span> —
+   make sure no background leaks through.
+   ═══════════════════════════════════════════════════════════════ */
+
+.about-float-img {
+  background: transparent !important;
+  object-fit: contain;
+}
+
+/* The next/image wrapper span must not add a background */
+.about-hero__photo span,
+.about-journey__photo span,
+.french-decor-stage span {
+  background: transparent !important;
+}
+
+/* Decorative eiffel / flag images */
+.french-decor-eiffel,
+.french-decor-flag {
+  background: transparent !important;
+  object-fit: contain;
+}
