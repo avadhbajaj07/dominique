@@ -6,7 +6,9 @@ const nextConfig: NextConfig = {
     root: path.resolve(__dirname),
   },
   images: {
-    formats: ['image/avif', 'image/webp'],
+    // Disable Vercel's paid image optimization pipeline.
+    // Images are already WebP and correctly sized — no CDN processing needed.
+    unoptimized: true,
   },
 };
 
