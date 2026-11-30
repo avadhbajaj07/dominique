@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import { parentsContent } from '../data/homepageContent';
 import { verifiedLinks } from '../lib/links';
-import { CTAButton } from './CTAButton';
+import { Button3D } from './Button3D';
 import { HandwrittenUnderline } from './HandwrittenUnderline';
 import { HeartDoodle } from './HeartDoodle';
 import { PaperLabel } from './PaperLabel';
@@ -44,7 +44,9 @@ export function ParentsSection() {
             ))}
 
             <div style={{ marginTop: 30 }}>
-              <CTAButton href={talkHref}>{parentsContent.ctaLabel}</CTAButton>
+              <Button3D variant="ivory" icon="chat" href={talkHref}>
+                {parentsContent.ctaLabel}
+              </Button3D>
             </div>
           </div>
 

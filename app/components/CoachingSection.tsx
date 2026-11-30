@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import { coachingContent } from '../data/homepageContent';
 import { verifiedLinks } from '../lib/links';
-import { CTAButton } from './CTAButton';
+import { Button3D } from './Button3D';
 import { HandwrittenUnderline } from './HandwrittenUnderline';
 import { PaperLabel } from './PaperLabel';
 import { RevealBlock } from './RevealSection';
@@ -70,7 +70,9 @@ export function CoachingSection() {
             <p className="coaching-custom">{coachingContent.customNote}</p>
 
             <div className="coaching-cta-row">
-              <CTAButton href={coachingHref}>{coachingContent.ctaLabel}</CTAButton>
+              <Button3D variant="ivory" icon="sparkles" href={coachingHref}>
+                {coachingContent.ctaLabel}
+              </Button3D>
               <PaperLabel variant="lavender" size="sm" rotation={1.8}>
                 Tailored 1:1 support
               </PaperLabel>

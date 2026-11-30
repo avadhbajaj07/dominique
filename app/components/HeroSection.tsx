@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import { heroContent } from '../data/homepageContent';
-import { CTAButton } from './CTAButton';
+import { Button3D } from './Button3D';
 import { HandwrittenUnderline } from './HandwrittenUnderline';
 import { HeartDoodle } from './HeartDoodle';
 import { YellowRays } from './ScrapbookDecor';
@@ -23,7 +23,15 @@ export function HeroSection() {
           <p className="hero-description">{heroContent.description}</p>
 
           <div className="hero-actions">
-            <CTAButton href={heroContent.ctaHref}>{heroContent.ctaLabel}</CTAButton>
+            <Button3D
+              variant="raspberry"
+              icon="rocket"
+              size="lg"
+              magnetic
+              href={heroContent.ctaHref}
+            >
+              {heroContent.ctaLabel}
+            </Button3D>
             <HeartDoodle size="lg" rotation={-10} className="hero-heart-doodle" />
           </div>
         </div>

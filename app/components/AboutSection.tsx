@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import { aboutContent } from '../data/homepageContent';
 import { verifiedLinks } from '../lib/links';
-import { CTAButton } from './CTAButton';
+import { Button3D } from './Button3D';
 import { HandwrittenUnderline } from './HandwrittenUnderline';
 import { PaperLabel } from './PaperLabel';
 import { RevealBlock } from './RevealSection';
@@ -48,7 +48,9 @@ export function AboutSection() {
             ))}
 
             <div className="about-footer-row">
-              <CTAButton href={aboutHref}>{aboutContent.ctaLabel}</CTAButton>
+              <Button3D variant="ivory" icon="daisy" href={aboutHref}>
+                {aboutContent.ctaLabel}
+              </Button3D>
 
               <div className="travel-doodle" aria-hidden="true" data-parallax="plane">
                 <Image

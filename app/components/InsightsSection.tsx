@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { insightsContent, type InsightArticle } from '../data/homepageContent';
 import { verifiedLinks } from '../lib/links';
-import { CTAButton } from './CTAButton';
+import { Button3D } from './Button3D';
 import { RevealBlock } from './RevealSection';
 import { TornPaperEdge } from './ScrapbookDecor';
 
@@ -74,23 +74,23 @@ export function InsightsSection() {
                   <p>{article.excerpt}</p>
                 </div>
 
-                <button
-                  type="button"
-                  className="insight-read-btn"
+                <Button3D
+                  variant="ivory"
+                  icon="book"
+                  size="sm"
                   onClick={() => setSelectedArticle(article)}
                 >
-                  <span>Read full essay</span>
-                  <span aria-hidden="true">→</span>
-                </button>
+                  Read full essay
+                </Button3D>
               </article>
             ))}
           </div>
 
           {verifiedLinks.linkedin && (
             <div className="insights-footer">
-              <CTAButton href={verifiedLinks.linkedin}>
+              <Button3D variant="ivory" icon="linkedin" href={verifiedLinks.linkedin}>
                 Connect on LinkedIn
-              </CTAButton>
+              </Button3D>
             </div>
           )}
         </RevealBlock>

@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, type CSSProperties } from 'react';
+import { Button3D } from './Button3D';
 import { MaskingTape } from './MaskingTape';
 import { PaperLabel, type PaperLabelVariant } from './PaperLabel';
 
@@ -88,17 +89,18 @@ export function TestimonialPaper({
         </blockquote>
 
         {isLong && isActive && (
-          <button
-            type="button"
-            className="read-more-btn"
-            aria-expanded={expanded}
+          <Button3D
+            variant="sunshine"
+            icon="heart"
+            size="sm"
+            ariaExpanded={expanded}
             onClick={(e) => {
               e.stopPropagation();
               setExpanded((prev) => !prev);
             }}
           >
             {expanded ? 'Show less' : 'Read full testimonial'}
-          </button>
+          </Button3D>
         )}
       </div>
     </article>

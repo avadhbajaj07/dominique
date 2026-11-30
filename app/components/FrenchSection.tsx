@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import { frenchContent } from '../data/homepageContent';
 import { verifiedLinks } from '../lib/links';
-import { CTAButton } from './CTAButton';
+import { Button3D } from './Button3D';
 import { HandwrittenUnderline } from './HandwrittenUnderline';
 import { PaperLabel } from './PaperLabel';
 import { RevealBlock } from './RevealSection';
@@ -64,7 +64,9 @@ export function FrenchSection() {
             ))}
 
             <div style={{ marginTop: 30 }}>
-              <CTAButton href={frenchHref}>{frenchContent.ctaLabel}</CTAButton>
+              <Button3D variant="raspberry" icon="eiffel" href={frenchHref}>
+                {frenchContent.ctaLabel}
+              </Button3D>
             </div>
           </div>
         </RevealBlock>

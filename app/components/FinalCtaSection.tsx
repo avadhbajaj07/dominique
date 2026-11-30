@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { finalCtaContent } from '../data/homepageContent';
 import { verifiedLinks } from '../lib/links';
-import { CTAButton } from './CTAButton';
+import { Button3D } from './Button3D';
 import { HandwrittenUnderline } from './HandwrittenUnderline';
 import { HeartDoodle } from './HeartDoodle';
 import { RevealBlock } from './RevealSection';
@@ -43,30 +43,27 @@ export function FinalCtaSection() {
 
           <div>
             {contactHref ? (
-              <CTAButton href={contactHref} framed>
+              <Button3D
+                variant="plum"
+                icon="envelope"
+                size="lg"
+                magnetic
+                href={contactHref}
+              >
                 {finalCtaContent.ctaLabel}
-              </CTAButton>
+              </Button3D>
             ) : (
               <div>
-                <button
-                  type="button"
-                  className="cta-btn cta-btn--framed"
-                  aria-expanded={showPendingNotice}
+                <Button3D
+                  variant="plum"
+                  icon="envelope"
+                  size="lg"
+                  magnetic
+                  ariaExpanded={showPendingNotice}
                   onClick={() => setShowPendingNotice((prev) => !prev)}
                 >
-                  <span>{finalCtaContent.ctaLabel}</span>
-                  <span className="cta-btn__arrow" aria-hidden="true">
-                    <svg width="18" height="14" viewBox="0 0 18 14" fill="none">
-                      <path
-                        d="M1 7H16M11 1.5L16.5 7L11 12.5"
-                        stroke="currentColor"
-                        strokeWidth="2.2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </span>
-                </button>
+                  {finalCtaContent.ctaLabel}
+                </Button3D>
                 {showPendingNotice && (
                   <p className="closing-prelaunch-note" role="status">
                     Direct booking &amp; contact link is being connected prior to launch.
