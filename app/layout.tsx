@@ -6,6 +6,7 @@ import {
   Kalam,
   Patrick_Hand,
   Permanent_Marker,
+  Shantell_Sans,
 } from 'next/font/google';
 import './globals.css';
 
@@ -41,6 +42,13 @@ const patrickHand = Patrick_Hand({
   subsets: ['latin'],
   weight: ['400'],
   variable: '--font-patrick',
+  display: 'swap',
+});
+
+const shantellSans = Shantell_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-handwriting',
   display: 'swap',
 });
 
@@ -128,7 +136,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${caveat.variable} ${kalam.variable} ${permanentMarker.variable} ${patrickHand.variable} ${dmSans.variable}`}
+      className={`${fraunces.variable} ${caveat.variable} ${kalam.variable} ${permanentMarker.variable} ${patrickHand.variable} ${shantellSans.variable} ${dmSans.variable}`}
     >
       <body>
         <script

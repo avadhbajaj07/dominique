@@ -26,6 +26,7 @@ interface ScrapbookButtonProps {
   href?: string;
   onClick?: MouseEventHandler<HTMLButtonElement | HTMLAnchorElement>;
   disabled?: boolean;
+  type?: 'button' | 'submit' | 'reset';
   ariaExpanded?: boolean;
   children: ReactNode;
   className?: string;
@@ -63,6 +64,7 @@ export function ScrapbookButton({
   href,
   onClick,
   disabled = false,
+  type = 'button',
   ariaExpanded,
   children,
   className = '',
@@ -120,7 +122,7 @@ export function ScrapbookButton({
 
   return (
     <button
-      type="button"
+      type={type}
       className={classes}
       style={style}
       disabled={disabled}

@@ -1,10 +1,13 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { navItems } from '../data/homepageContent';
 
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -17,25 +20,30 @@ export function SiteHeader() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [menuOpen]);
 
+  const isActive = (href: string) => {
+    if (href === '/') return pathname === '/';
+    return pathname === href || pathname.startsWith(`${href}/`);
+  };
+
   return (
     <header id="home" className="site-header">
       <div className="container header-inner">
-        <a className="brand-logo" href="#home" aria-label="Dominique Vellutini, Life Coach — Home">
+        <Link className="brand-logo" href="/" aria-label="Dominique Vellutini, Life Coach — Home">
           <span className="brand-logo__script">
             Dominique Vellutini <span className="brand-logo__heart" aria-hidden="true">♡</span>
           </span>
           <span className="brand-logo__sub">LIFE COACH</span>
-        </a>
+        </Link>
 
         <nav className="desktop-nav" aria-label="Primary navigation">
-          {navItems.map((item, idx) => (
-            <a
+          {navItems.map((item) => (
+            <Link
               key={item.href}
               href={item.href}
-              data-active={idx === 0 ? 'true' : undefined}
+              data-active={isActive(item.href) ? 'true' : undefined}
             >
               {item.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -59,13 +67,14 @@ export function SiteHeader() {
         aria-label="Mobile navigation"
       >
         {navItems.map((item) => (
-          <a
+          <Link
             key={item.href}
             href={item.href}
+            data-active={isActive(item.href) ? 'true' : undefined}
             onClick={() => setMenuOpen(false)}
           >
             {item.label}
-          </a>
+          </Link>
         ))}
       </nav>
     </header>

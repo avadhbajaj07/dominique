@@ -25,10 +25,10 @@ function cleanUrl(value: string | undefined): string | null {
 }
 
 export const verifiedLinks: VerifiedLinks = {
-  contact: cleanUrl(process.env.NEXT_PUBLIC_CONTACT_URL),
-  coaching: cleanUrl(process.env.NEXT_PUBLIC_COACHING_URL),
-  about: cleanUrl(process.env.NEXT_PUBLIC_ABOUT_URL),
-  french: cleanUrl(process.env.NEXT_PUBLIC_FRENCH_URL),
+  contact: cleanUrl(process.env.NEXT_PUBLIC_CONTACT_URL) ?? '/lets-connect',
+  coaching: cleanUrl(process.env.NEXT_PUBLIC_COACHING_URL) ?? '/coaching',
+  about: cleanUrl(process.env.NEXT_PUBLIC_ABOUT_URL) ?? '/about-dominique',
+  french: cleanUrl(process.env.NEXT_PUBLIC_FRENCH_URL) ?? '/french-tutoring',
   linkedin: cleanUrl(process.env.NEXT_PUBLIC_LINKEDIN_URL),
   facebook: cleanUrl(process.env.NEXT_PUBLIC_FACEBOOK_URL),
   twitter: cleanUrl(process.env.NEXT_PUBLIC_TWITTER_URL),

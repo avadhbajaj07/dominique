@@ -40,11 +40,11 @@ export interface InsightArticle {
 }
 
 export const navItems: NavItem[] = [
-  { label: 'Home', href: '#home' },
-  { label: 'About', href: '#about' },
-  { label: 'Life Coaching', href: '#coaching' },
-  { label: 'French Tutoring', href: '#french' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Welcome', href: '/' },
+  { label: 'About Dominique', href: '/about-dominique' },
+  { label: 'Coaching', href: '/coaching' },
+  { label: 'French Tutoring', href: '/french-tutoring' },
+  { label: 'Let’s Connect', href: '/lets-connect' },
 ];
 
 export const heroContent = {
